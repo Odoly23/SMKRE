@@ -71,7 +71,32 @@ class BackupTest(TestCase):
 		from datetime import date
 		with mock.patch('main.backup.timezone.localdate', return_value=date(2027, 1, 1)):
 			B.automatiku()
-		self.assertEqual(sorted(b['tipu'] for b in B.lista()), ['fulan', 'loron', 'tinan'])
+		self.assertEqual(sorted(b['tipu'] for b in B.lista() if b['formatu'] == 'json'), ['fulan', 'loron', 'tinan'])
+		if B.sql_disponivel()[0]:
+			self.assertEqual(sorted(b['tipu'] for b in B.lista() if b['formatu'] == 'sql'), ['fulan', 'loron', 'tinan'])
+
+	def test_backup_sql(self):
+		if not B.sql_disponivel()[0]:
+			self.skipTest('programa SQL la iha')
+		self.client.post(reverse('backup-kria'), {'formatu': 'sql'})
+		b = B.lista()[0]
+		self.assertEqual((b['formatu'], b['tipu']), ('sql', 'manual'))
+		self.assertTrue(b['naran'].endswith('.sql.gz'))
+		testu = gzip.decompress((B.pasta() / b['naran']).read_bytes())
+		self.assertIn(b'kazu_kazu', testu)
+		self.assertContains(self.client.get(reverse('backup-lista') + '?formatu=sql'), b['naran'])
+		self.assertNotContains(self.client.get(reverse('backup-lista') + '?formatu=json'), b['naran'])
+		# upload SQL: loos aseita, SQL seluk rejeita
+		self.client.post(reverse('backup-upload'), {'file': SimpleUploadedFile('b.sql.gz', (B.pasta() / b['naran']).read_bytes())})
+		self.assertTrue(any(x['tipu'] == 'upload' and x['formatu'] == 'sql' for x in B.lista()))
+		r = self.client.post(reverse('backup-upload'), {'file': SimpleUploadedFile('x.sql.gz', gzip.compress(b'SELECT 1;'))}, follow=True)
+		self.assertContains(r, 'SQL')
+
+	def test_sql_la_disponivel(self):
+		with mock.patch('main.backup.sql_disponivel', return_value=(False, 'pg_dump la iha')):
+			r = self.client.post(reverse('backup-kria'), {'formatu': 'sql'}, follow=True)
+		self.assertContains(r, 'pg_dump la iha')
+		self.assertEqual(B.lista(), [])
 
 	def test_roda_limite(self):
 		with mock.patch.dict(B.BACKUP_RAI, {'manual': 2}):
@@ -104,3 +129,18 @@ class BackupRestoreTest(TransactionTestCase):
 		self.assertFalse(Kazu.objects.filter(kode='BK-2').exists())        # dadus hafoin backup lakon
 		self.assertTrue(any(b['tipu'] == 'molok-restore' for b in B.lista()))   # backup seguransa
 
+	def test_restore_sql_postgresql(self):
+		if B._motor() != 'postgresql' or not B._exe('psql', 'PSQL'):
+			self.skipTest('presiza PostgreSQL + psql')
+		liq = Munisipiu.objects.get(code='LIQ')
+		Kazu.objects.create(munisipiu=liq, status='SYNCED', created_by=self.inv, kode='SQ-1')
+		naran = B.kria('manual', formatu='sql')
+		Kazu.objects.create(munisipiu=liq, status='SYNCED', created_by=self.inv, kode='SQ-2')
+		Kazu.objects.filter(kode='SQ-1').delete()
+		r = self.client.post(reverse('backup-restore', args=[naran]), {'konfirma': 'RESTORE', 'password': PASSWORD})
+		self.assertContains(r, 'Restore')
+		self.assertTrue(Kazu.objects.filter(kode='SQ-1').exists())
+		self.assertFalse(Kazu.objects.filter(kode='SQ-2').exists())
+		from django.contrib.auth.models import User
+		maks = User.objects.order_by('-pk').first().pk
+		self.assertGreater(make_user(ADMIN, email='foun@teste.tl').pk, maks)   # sequence OK hafoin restore

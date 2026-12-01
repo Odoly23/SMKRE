@@ -6502,3 +6502,65 @@ msgstr "guarda as últimas %(n)s"
 #: main/templates/main/backup.html
 msgid "sistema kria automátiku molok restore ida-idak (seguransa)"
 msgstr "o sistema cria automaticamente antes de cada restauro (segurança)"
+
+#: main/templates/home/home.html
+msgid "Bem-vindo"
+msgstr "Bem-vindo"
+
+#: main/templates/main/backup.html
+msgid "File .json.gz ka .sql.gz husi SIBAR (máximu %(n)s MB)."
+msgstr "Ficheiro .json.gz ou .sql.gz do SIBAR (máximo %(n)s MB)."
+
+#: main/backup.py
+msgid "File SQL la'ós backup SIBAR ba database ne'e (%(m)s)."
+msgstr "O ficheiro SQL não é um backup SIBAR desta base de dados (%(m)s)."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR (.sql.gz) válidu."
+msgstr "O ficheiro não é um backup SIBAR (.sql.gz) válido."
+
+#: main/templates/main/backup.html
+msgid "Formatu"
+msgstr "Formato"
+
+#: main/views_backup.py
+msgid "Hili file backup (.json.gz / .sql.gz)."
+msgstr "Escolha um ficheiro de backup (.json.gz / .sql.gz)."
+
+#: main/backup.py
+msgid "Programa mysql la iha iha servidor — uza backup JSON ba restore."
+msgstr ""
+"O programa mysql não existe no servidor — use o backup JSON para restaurar."
+
+#: main/backup.py
+msgid "Programa mysqldump la iha iha servidor."
+msgstr "O programa mysqldump não existe no servidor."
+
+#: main/backup.py
+msgid ""
+"Programa pg_dump la iha iha servidor (husu hosting ka hatama PG_DUMP iha "
+".env)."
+msgstr ""
+"O programa pg_dump não existe no servidor (peça ao alojamento ou defina "
+"PG_DUMP no .env)."
+
+#: main/backup.py
+msgid "Programa psql la iha iha servidor — uza backup JSON ba restore."
+msgstr ""
+"O programa psql não existe no servidor — use o backup JSON para restaurar."
+
+#: main/backup.py
+msgid "Restore SQL la suporta ba SQLite — uza backup JSON."
+msgstr "Restauro SQL não suportado em SQLite — use o backup JSON."
+
+#: main/templates/main/backup.html
+msgid "bele loke iha pgAdmin / psql"
+msgstr "pode abrir no pgAdmin / psql"
+
+#: main/backup.py
+msgid "restore presiza psql"
+msgstr "restauro precisa de psql"
+
+#: main/templates/main/backup.html
+msgid "sempre (bele restore iha servidor saida de'it)"
+msgstr "sempre (pode restaurar em qualquer servidor)"

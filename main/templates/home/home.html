@@ -4,7 +4,7 @@
 	{% include 'main/page_header.html' %}
 	<div class="page-head d-flex justify-content-between align-items-end flex-wrap">
 		<div class="mb-2">
-			<h2>{% trans "Bondia" %}, {{ pesoal.name|default:user.email }} 👋</h2>
+			<h2>{% trans "Bem-vindo" %}, {{ pesoal.name|default:user.email }} 👋</h2>
 			<p class="text-muted mb-0">{{ role_label }}{% if pesoal.munisipiu_lista %} · {{ pesoal.munisipiu_lista|join:" / " }}{% endif %}</p>
 		</div>
 		{% if can_input_kazu %}<a href="{% url 'kazu-add' %}" class="btn btn-rbr mb-2"><i class="fa fa-plus"></i> {% trans "Rejista Kazu Foun" %}</a>{% endif %}

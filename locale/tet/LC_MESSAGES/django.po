@@ -6573,3 +6573,63 @@ msgstr "rai %(n)s ikus"
 #: main/templates/main/backup.html
 msgid "sistema kria automátiku molok restore ida-idak (seguransa)"
 msgstr "sistema kria automátiku molok restore ida-idak (seguransa)"
+
+#: main/templates/home/home.html
+msgid "Bem-vindo"
+msgstr "Bem-vindo"
+
+#: main/templates/main/backup.html
+msgid "File .json.gz ka .sql.gz husi SIBAR (máximu %(n)s MB)."
+msgstr "File .json.gz ka .sql.gz husi SIBAR (máximu %(n)s MB)."
+
+#: main/backup.py
+msgid "File SQL la'ós backup SIBAR ba database ne'e (%(m)s)."
+msgstr "File SQL la'ós backup SIBAR ba database ne'e (%(m)s)."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR (.sql.gz) válidu."
+msgstr "File la'ós backup SIBAR (.sql.gz) válidu."
+
+#: main/templates/main/backup.html
+msgid "Formatu"
+msgstr "Formatu"
+
+#: main/views_backup.py
+msgid "Hili file backup (.json.gz / .sql.gz)."
+msgstr "Hili file backup (.json.gz / .sql.gz)."
+
+#: main/backup.py
+msgid "Programa mysql la iha iha servidor — uza backup JSON ba restore."
+msgstr "Programa mysql la iha iha servidor — uza backup JSON ba restore."
+
+#: main/backup.py
+msgid "Programa mysqldump la iha iha servidor."
+msgstr "Programa mysqldump la iha iha servidor."
+
+#: main/backup.py
+msgid ""
+"Programa pg_dump la iha iha servidor (husu hosting ka hatama PG_DUMP iha "
+".env)."
+msgstr ""
+"Programa pg_dump la iha iha servidor (husu hosting ka hatama PG_DUMP iha "
+".env)."
+
+#: main/backup.py
+msgid "Programa psql la iha iha servidor — uza backup JSON ba restore."
+msgstr "Programa psql la iha iha servidor — uza backup JSON ba restore."
+
+#: main/backup.py
+msgid "Restore SQL la suporta ba SQLite — uza backup JSON."
+msgstr "Restore SQL la suporta ba SQLite — uza backup JSON."
+
+#: main/templates/main/backup.html
+msgid "bele loke iha pgAdmin / psql"
+msgstr "bele loke iha pgAdmin / psql"
+
+#: main/backup.py
+msgid "restore presiza psql"
+msgstr "restore presiza psql"
+
+#: main/templates/main/backup.html
+msgid "sempre (bele restore iha servidor saida de'it)"
+msgstr "sempre (bele restore iha servidor saida de'it)"

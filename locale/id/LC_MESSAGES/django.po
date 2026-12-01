@@ -6457,3 +6457,64 @@ msgstr "simpan %(n)s terakhir"
 #: main/templates/main/backup.html
 msgid "sistema kria automátiku molok restore ida-idak (seguransa)"
 msgstr "sistem membuat otomatis sebelum setiap restore (pengaman)"
+
+#: main/templates/home/home.html
+msgid "Bem-vindo"
+msgstr "Selamat datang"
+
+#: main/templates/main/backup.html
+msgid "File .json.gz ka .sql.gz husi SIBAR (máximu %(n)s MB)."
+msgstr "File .json.gz atau .sql.gz dari SIBAR (maksimum %(n)s MB)."
+
+#: main/backup.py
+msgid "File SQL la'ós backup SIBAR ba database ne'e (%(m)s)."
+msgstr "File SQL bukan backup SIBAR untuk database ini (%(m)s)."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR (.sql.gz) válidu."
+msgstr "File bukan backup SIBAR (.sql.gz) yang valid."
+
+#: main/templates/main/backup.html
+msgid "Formatu"
+msgstr "Format"
+
+#: main/views_backup.py
+msgid "Hili file backup (.json.gz / .sql.gz)."
+msgstr "Pilih file backup (.json.gz / .sql.gz)."
+
+#: main/backup.py
+msgid "Programa mysql la iha iha servidor — uza backup JSON ba restore."
+msgstr ""
+"Program mysql tidak ada di server — gunakan backup JSON untuk restore."
+
+#: main/backup.py
+msgid "Programa mysqldump la iha iha servidor."
+msgstr "Program mysqldump tidak ada di server."
+
+#: main/backup.py
+msgid ""
+"Programa pg_dump la iha iha servidor (husu hosting ka hatama PG_DUMP iha "
+".env)."
+msgstr ""
+"Program pg_dump tidak ada di server (minta ke hosting atau isi PG_DUMP di "
+".env)."
+
+#: main/backup.py
+msgid "Programa psql la iha iha servidor — uza backup JSON ba restore."
+msgstr "Program psql tidak ada di server — gunakan backup JSON untuk restore."
+
+#: main/backup.py
+msgid "Restore SQL la suporta ba SQLite — uza backup JSON."
+msgstr "Restore SQL tidak didukung di SQLite — gunakan backup JSON."
+
+#: main/templates/main/backup.html
+msgid "bele loke iha pgAdmin / psql"
+msgstr "bisa dibuka di pgAdmin / psql"
+
+#: main/backup.py
+msgid "restore presiza psql"
+msgstr "restore perlu psql"
+
+#: main/templates/main/backup.html
+msgid "sempre (bele restore iha servidor saida de'it)"
+msgstr "selalu (bisa restore di server mana saja)"

@@ -6473,3 +6473,64 @@ msgstr "keep last %(n)s"
 #: main/templates/main/backup.html
 msgid "sistema kria automátiku molok restore ida-idak (seguransa)"
 msgstr "created automatically before each restore (safety)"
+
+#: main/templates/home/home.html
+msgid "Bem-vindo"
+msgstr "Welcome"
+
+#: main/templates/main/backup.html
+msgid "File .json.gz ka .sql.gz husi SIBAR (máximu %(n)s MB)."
+msgstr "SIBAR .json.gz or .sql.gz file (maximum %(n)s MB)."
+
+#: main/backup.py
+msgid "File SQL la'ós backup SIBAR ba database ne'e (%(m)s)."
+msgstr "The SQL file is not a SIBAR backup of this database (%(m)s)."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR (.sql.gz) válidu."
+msgstr "The file is not a valid SIBAR backup (.sql.gz)."
+
+#: main/templates/main/backup.html
+msgid "Formatu"
+msgstr "Format"
+
+#: main/views_backup.py
+msgid "Hili file backup (.json.gz / .sql.gz)."
+msgstr "Choose a backup file (.json.gz / .sql.gz)."
+
+#: main/backup.py
+msgid "Programa mysql la iha iha servidor — uza backup JSON ba restore."
+msgstr ""
+"The mysql program is not on the server — use a JSON backup to restore."
+
+#: main/backup.py
+msgid "Programa mysqldump la iha iha servidor."
+msgstr "The mysqldump program is not on the server."
+
+#: main/backup.py
+msgid ""
+"Programa pg_dump la iha iha servidor (husu hosting ka hatama PG_DUMP iha "
+".env)."
+msgstr ""
+"The pg_dump program is not on the server (ask your hosting or set PG_DUMP in"
+" .env)."
+
+#: main/backup.py
+msgid "Programa psql la iha iha servidor — uza backup JSON ba restore."
+msgstr "The psql program is not on the server — use a JSON backup to restore."
+
+#: main/backup.py
+msgid "Restore SQL la suporta ba SQLite — uza backup JSON."
+msgstr "SQL restore is not supported on SQLite — use a JSON backup."
+
+#: main/templates/main/backup.html
+msgid "bele loke iha pgAdmin / psql"
+msgstr "can be opened in pgAdmin / psql"
+
+#: main/backup.py
+msgid "restore presiza psql"
+msgstr "restore needs psql"
+
+#: main/templates/main/backup.html
+msgid "sempre (bele restore iha servidor saida de'it)"
+msgstr "always (can be restored on any server)"

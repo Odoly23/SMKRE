@@ -25,8 +25,13 @@ def backupLista(request):
 		b['label'] = label.get(b['tipu'], b['tipu'])
 	if f_tipu in label:
 		lista = [b for b in lista if b['tipu'] == f_tipu]
+	f_fmt = request.GET.get('formatu', '')
+	if f_fmt in B.FORMATU:
+		lista = [b for b in lista if b['formatu'] == f_fmt]
+	sql_ok, sql_info = B.sql_disponivel()
 	context = {
-		'page': 'backup', 'objects': lista, 'f_tipu': f_tipu, 'tipu_list': list(label.items()),
+		'page': 'backup', 'objects': lista, 'f_tipu': f_tipu, 'f_fmt': f_fmt, 'tipu_list': list(label.items()),
+		'sql_ok': sql_ok, 'sql_info': sql_info,
 		'rai': B.BACKUP_RAI, 'max_mb': B.MAX_UPLOAD_MB,
 		'title': _('Backup Database'), 'legend': _('Backup Database'),
 	}
@@ -38,7 +43,8 @@ def backupLista(request):
 @require_POST
 def backupKria(request):
 	try:
-		naran = B.kria('manual', request.user)
+		formatu = request.POST.get('formatu', 'json')
+		naran = B.kria('manual', request.user, formatu if formatu in B.FORMATU else 'json')
 		messages.success(request, _('Backup kria ona: %(n)s') % {'n': naran})
 	except Exception as e:
 		logger.exception('Backup falla')
@@ -62,7 +68,7 @@ def backupDownload(request, naran):
 def backupUpload(request):
 	f = request.FILES.get('file')
 	if not f:
-		messages.error(request, _('Hili file backup (.json.gz).'))
+		messages.error(request, _('Hili file backup (.json.gz / .sql.gz).'))
 		return redirect('backup-lista')
 	try:
 		naran = B.valida_upload(f)
