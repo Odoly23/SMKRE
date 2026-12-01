@@ -6307,3 +6307,198 @@ msgstr ""
 #: main/templates/home/csrf.html
 msgid "Pájina ne'e tuan ona"
 msgstr "Esta página expirou"
+
+#: main/templates/main/backup.html
+msgid "1 Janeiru kada tinan"
+msgstr "1 de janeiro de cada ano"
+
+#: main/templates/main/backup.html
+msgid "ATENSAUN:"
+msgstr "ATENÇÃO:"
+
+#: config/menu.py
+msgid "Backup Database"
+msgstr "Cópia de segurança"
+
+#: main/templates/main/backup.html
+msgid "Backup agora"
+msgstr "Fazer cópia agora"
+
+#: main/templates/main/backup.html
+msgid "Backup automátiku"
+msgstr "Cópia automática"
+
+#: main/views_backup.py
+msgid "Backup falla: %(e)s"
+msgstr "A cópia falhou: %(e)s"
+
+#: main/views_backup.py
+msgid "Backup hamoos ona: %(n)s"
+msgstr "Cópia eliminada: %(n)s"
+
+#: main/templates/main/backup.html
+msgid ""
+"Backup iha dadus database hotu (kazu, legál, utilizador…). Foto no dokumentu"
+" (media) la tama — backup ketak liu husi cPanel. Download backup ba fatin "
+"seguru (komputador / Google Drive) dala ida kada semana."
+msgstr ""
+"A cópia contém todos os dados da base de dados (casos, legal, "
+"utilizadores…). Fotos e documentos (media) não estão incluídos — faça cópia "
+"separada pelo cPanel. Descarregue a cópia para um local seguro (computador /"
+" Google Drive) uma vez por semana."
+
+#: main/views_backup.py
+msgid "Backup kria ona: %(n)s"
+msgstr "Cópia criada: %(n)s"
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Backup seguransa (dadus molok restore): %(s)s"
+msgstr "Cópia de segurança (dados antes do restauro): %(s)s"
+
+#: main/templates/main/backup.html
+msgid ""
+"Dadus hotu agora sei troka ho dadus backup %(d)s. Dadus ne'ebé hatama hafoin"
+" data ne'e LAKON. Sistema kria backup seguransa uluk. Utilizador hotu tenke "
+"login fali."
+msgstr ""
+"Todos os dados atuais serão substituídos pelos da cópia %(d)s. Os dados "
+"introduzidos depois dessa data PERDEM-SE. O sistema faz primeiro uma cópia "
+"de segurança. Todos os utilizadores têm de entrar de novo."
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Database troka ona ho dadus husi <b>%(n)s</b>."
+msgstr "A base de dados foi substituída pelos dados de <b>%(n)s</b>."
+
+#: main/templates/main/backup.html
+msgid "File .json.gz husi SIBAR (máximu %(n)s MB)."
+msgstr "Ficheiro .json.gz do SIBAR (máximo %(n)s MB)."
+
+#: main/templates/main/backup.html
+msgid "File backup"
+msgstr "Ficheiro de cópia"
+
+#: main/backup.py
+msgid "File backup la hetan."
+msgstr "Ficheiro de cópia não encontrado."
+
+#: main/backup.py
+msgid "File backup la iha dadus SIBAR (utilizador / kazu)."
+msgstr "O ficheiro não contém dados do SIBAR (utilizadores / casos)."
+
+#: main/views_backup.py
+msgid "File backup upload ona: %(n)s. Klik \"Restore\" iha liña ne'e atu hatama."
+msgstr ""
+"Ficheiro carregado: %(n)s. Clique em \"Restore\" nessa linha para restaurar."
+
+#: main/backup.py
+msgid "File boot liu (máximu %(n)s MB)."
+msgstr "Ficheiro demasiado grande (máximo %(n)s MB)."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR (.json.gz) válidu."
+msgstr "O ficheiro não é uma cópia SIBAR (.json.gz) válida."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR válidu."
+msgstr "O ficheiro não é uma cópia SIBAR válida."
+
+#: main/views_backup.py
+msgid "Fulan"
+msgstr "Mensal"
+
+#: main/templates/main/backup.html
+msgid "Hakerek RESTORE"
+msgstr "Escreva RESTORE"
+
+#: main/templates/main/backup.html
+msgid "Hamoos file backup ne'e?"
+msgstr "Eliminar este ficheiro de cópia?"
+
+#: main/views_backup.py
+msgid "Hili file backup (.json.gz)."
+msgstr "Escolha o ficheiro de cópia (.json.gz)."
+
+#: main/templates/main/backup.html
+msgid "Hotu"
+msgstr "Todos"
+
+#: main/templates/main/backup.html
+msgid "Ita-nia password"
+msgstr "A sua palavra-passe"
+
+#: main/templates/main/backup.html
+msgid "Kria backup database agora?"
+msgstr "Criar cópia da base de dados agora?"
+
+#: main/templates/main/backup.html
+msgid "Lista backup"
+msgstr "Lista de cópias"
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Login"
+msgstr "Entrar"
+
+#: main/views_backup.py
+msgid "Loron"
+msgstr "Diária"
+
+#: main/views_backup.py
+msgid "Manual"
+msgstr "Manual"
+
+#: main/views_backup.py
+msgid "Molok restore"
+msgstr "Antes do restauro"
+
+#: main/templates/main/backup.html
+msgid "Restore"
+msgstr "Restaurar"
+
+#: main/templates/main/backup.html
+msgid "Restore agora"
+msgstr "Restaurar agora"
+
+#: main/views_backup.py
+msgid "Restore falla (dadus la muda): %(e)s"
+msgstr "O restauro falhou (dados sem alteração): %(e)s"
+
+#: main/views_backup.py
+msgid "Restore kansela: hakerek RESTORE no ita-nia password ho loos."
+msgstr ""
+"Restauro cancelado: escreva RESTORE e a sua palavra-passe corretamente."
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Restore remata"
+msgstr "Restauro concluído"
+
+#: main/templates/main/backup.html
+msgid "Seidauk iha backup. Klik \"Backup agora\"."
+msgstr "Ainda não há cópias. Clique em \"Fazer cópia agora\"."
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Sesaun hotu remata. Favor login fali."
+msgstr "Todas as sessões terminaram. Entre de novo."
+
+#: main/templates/main/backup.html
+msgid "Tamañu"
+msgstr "Tamanho"
+
+#: main/templates/main/backup.html
+msgid "Upload backup"
+msgstr "Carregar cópia"
+
+#: main/templates/main/backup.html
+msgid "kada loron (cron knaar_loron)"
+msgstr "todos os dias (cron knaar_loron)"
+
+#: main/templates/main/backup.html
+msgid "loron 1 kada fulan"
+msgstr "dia 1 de cada mês"
+
+#: main/templates/main/backup.html
+msgid "rai %(n)s ikus"
+msgstr "guarda as últimas %(n)s"
+
+#: main/templates/main/backup.html
+msgid "sistema kria automátiku molok restore ida-idak (seguransa)"
+msgstr "o sistema cria automaticamente antes de cada restauro (segurança)"

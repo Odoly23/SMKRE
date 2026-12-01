@@ -47,6 +47,7 @@ ROLE_SURVEI_HAREE = [SUPERADMIN, ADMIN, SEKRETARIADU, OFISIAL_LEGAL]   # dadus p
 ROLE_SURVEI_VERIFIKA = [SUPERADMIN, ADMIN, SEKRETARIADU]
 ROLE_LEGAL_AUTORIZA = [SUPERADMIN, ADMIN, SEKRETARIADU]   # ativa input legál ba Ofisiál Legál (tab iha modulu Legál)
 ROLE_EXPORT_KOMPLETU = [SUPERADMIN, ADMIN, SEKRETARIADU]   # Excel ho kontaktu pesoál
+ROLE_BACKUP       = [SUPERADMIN, SEKRETARIADU]   # backup / restore database (pájina Administrasaun)
 ROLE_HAMOOS       = [SUPERADMIN]
 ROLE_SEM_AUTORIZASAUN = [SEKRETARIADU]       # input kazu / legál (online + offline) la presiza autorizasaun offline
 ROLE_EDITA_HOTU   = [SEKRETARIADU]           # edita kazu hotu (kompleta dadus) — exetu kanseladu             # hamoos dadus permanente (utilizador, kazu, survei, dokumentu, publikasaun)

@@ -1,0 +1,85 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+{% block content %}
+	{% include 'main/page_header.html' %}
+	<div class="page-head d-flex justify-content-between align-items-center flex-wrap">
+		<h2 class="mb-2"><i class="fa fa-database"></i> {{ legend }}</h2>
+		<form method="post" action="{% url 'backup-kria' %}" class="js-confirm mb-2" data-confirm="{% trans "Kria backup database agora?" %}">
+			{% csrf_token %}<button type="submit" class="btn btn-rbr"><i class="fa fa-plus-circle"></i> {% trans "Backup agora" %}</button>
+		</form>
+	</div>
+
+	<div class="row">
+		<div class="col-lg-8 mb-3">
+			<div class="card dash-card h-100"><div class="card-header">{% trans "Backup automátiku" %}</div>
+				<div class="card-body small">
+					<ul class="mb-2 pl-3">
+						<li><b>{% trans "Loron" %}</b>: {% trans "kada loron (cron knaar_loron)" %} — {% blocktrans with n=rai.loron %}rai {{ n }} ikus{% endblocktrans %}</li>
+						<li><b>{% trans "Fulan" %}</b>: {% trans "loron 1 kada fulan" %} — {% blocktrans with n=rai.fulan %}rai {{ n }} ikus{% endblocktrans %}</li>
+						<li><b>{% trans "Tinan" %}</b>: {% trans "1 Janeiru kada tinan" %} — {% blocktrans with n=rai.tinan %}rai {{ n }} ikus{% endblocktrans %}</li>
+						<li><b>{% trans "Molok restore" %}</b>: {% trans "sistema kria automátiku molok restore ida-idak (seguransa)" %}</li>
+					</ul>
+					<p class="text-muted mb-0"><i class="fa fa-info-circle"></i> {% trans "Backup iha dadus database hotu (kazu, legál, utilizador…). Foto no dokumentu (media) la tama — backup ketak liu husi cPanel. Download backup ba fatin seguru (komputador / Google Drive) dala ida kada semana." %}</p>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-4 mb-3">
+			<div class="card dash-card h-100"><div class="card-header">{% trans "Upload backup" %}</div>
+				<div class="card-body">
+					<form method="post" action="{% url 'backup-upload' %}" enctype="multipart/form-data">
+						{% csrf_token %}
+						<input type="file" name="file" accept=".gz,application/gzip" class="form-control-file mb-2" required aria-label="{% trans "File backup" %}">
+						<small class="d-block text-muted mb-2">{% blocktrans with n=max_mb %}File .json.gz husi SIBAR (máximu {{ n }} MB).{% endblocktrans %}</small>
+						<button type="submit" class="btn btn-sm btn-outline-rbr"><i class="fa fa-upload"></i> {% trans "Upload" %}</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card dash-card mb-3">
+		<div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+			<span>{% trans "Lista backup" %}</span>
+			<div class="btn-group btn-group-sm flex-wrap">
+				<a href="?" class="btn {% if not f_tipu %}btn-rbr{% else %}btn-outline-rbr{% endif %}">{% trans "Hotu" %}</a>
+				{% for k, l in tipu_list %}<a href="?tipu={{ k }}" class="btn {% if f_tipu == k %}btn-rbr{% else %}btn-outline-rbr{% endif %}">{{ l }}</a>{% endfor %}
+			</div>
+		</div>
+		<div class="card-body">
+			<div class="table-responsive">
+			<table class="table table-sm table-bordered tbl-dash mb-0">
+				<thead><tr><th>#</th><th>{% trans "Data" %}</th><th>{% trans "Tipu" %}</th><th>{% trans "Tamañu" %}</th><th>{% trans "File" %}</th><th>{% trans "Aksaun" %}</th></tr></thead>
+				<tbody>
+				{% for b in objects %}
+				<tr>
+					<td>{{ forloop.counter }}</td>
+					<td class="text-nowrap">{{ b.data|date:"d/m/Y H:i" }}</td>
+					<td><span class="badge {% if b.tipu == 'manual' %}badge-primary{% elif b.tipu == 'molok-restore' %}badge-warning{% elif b.tipu == 'upload' %}badge-info{% else %}badge-success{% endif %}">{{ b.label }}</span></td>
+					<td class="text-nowrap">{{ b.tamañu|filesizeformat }}</td>
+					<td class="text-left"><small>{{ b.naran }}</small></td>
+					<td class="text-left">
+						<a href="{% url 'backup-download' b.naran %}" class="btn btn-sm btn-outline-rbr mb-1"><i class="fa fa-download"></i> {% trans "Download" %}</a>
+						<details class="d-inline-block mb-1 backup-restore">
+							<summary class="btn btn-sm btn-outline-danger"><i class="fa fa-undo"></i> {% trans "Restore" %}</summary>
+							<form method="post" action="{% url 'backup-restore' b.naran %}" class="border rounded p-2 mt-1 bg-light">
+								{% csrf_token %}
+								<p class="small text-danger mb-1"><b>{% trans "ATENSAUN:" %}</b> {% blocktrans with d=b.data|date:"d/m/Y H:i" %}Dadus hotu agora sei troka ho dadus backup {{ d }}. Dadus ne'ebé hatama hafoin data ne'e LAKON. Sistema kria backup seguransa uluk. Utilizador hotu tenke login fali.{% endblocktrans %}</p>
+								<input type="text" name="konfirma" class="form-control form-control-sm mb-1" placeholder="{% trans "Hakerek RESTORE" %}" autocomplete="off" required aria-label="{% trans "Hakerek RESTORE" %}">
+								<input type="password" name="password" class="form-control form-control-sm mb-1" placeholder="{% trans "Ita-nia password" %}" autocomplete="current-password" required aria-label="{% trans "Ita-nia password" %}">
+								<button type="submit" class="btn btn-sm btn-danger btn-block"><i class="fa fa-undo"></i> {% trans "Restore agora" %}</button>
+							</form>
+						</details>
+						<form method="post" action="{% url 'backup-hamoos' b.naran %}" class="d-inline js-confirm" data-confirm="{% trans "Hamoos file backup ne'e?" %}">
+							{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-secondary mb-1" aria-label="{% trans "Hamoos" %}"><i class="fa fa-trash"></i></button>
+						</form>
+					</td>
+				</tr>
+				{% empty %}
+				<tr><td colspan="6" class="text-muted">{% trans "Seidauk iha backup. Klik \"Backup agora\"." %}</td></tr>
+				{% endfor %}
+				</tbody>
+			</table>
+			</div>
+		</div>
+	</div>
+{% endblock %}

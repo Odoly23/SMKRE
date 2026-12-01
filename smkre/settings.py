@@ -249,6 +249,8 @@ SESSION_COOKIE_AGE = 60 * 60 * 8                 # oras 8 (loron servisu ida)
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 # minutu la ativu → sesaun iha dispozitivu seluk la bloka login foun (taka browser la logout)
 SESAUN_IDLE_MINUTU = env('SESAUN_IDLE_MINUTU', default=30, cast=int)
+# backup database (pájina Administrasaun → Backup): pasta LA'ÓS públiku
+BACKUP_DIR = env('BACKUP_DIR', default=str(BASE_DIR / 'backup'))
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'

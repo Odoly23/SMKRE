@@ -6263,3 +6263,197 @@ msgstr ""
 #: main/templates/home/csrf.html
 msgid "Pájina ne'e tuan ona"
 msgstr "Halaman ini sudah kedaluwarsa"
+
+#: main/templates/main/backup.html
+msgid "1 Janeiru kada tinan"
+msgstr "1 Januari setiap tahun"
+
+#: main/templates/main/backup.html
+msgid "ATENSAUN:"
+msgstr "PERHATIAN:"
+
+#: config/menu.py
+msgid "Backup Database"
+msgstr "Backup Database"
+
+#: main/templates/main/backup.html
+msgid "Backup agora"
+msgstr "Backup sekarang"
+
+#: main/templates/main/backup.html
+msgid "Backup automátiku"
+msgstr "Backup otomatis"
+
+#: main/views_backup.py
+msgid "Backup falla: %(e)s"
+msgstr "Backup gagal: %(e)s"
+
+#: main/views_backup.py
+msgid "Backup hamoos ona: %(n)s"
+msgstr "Backup dihapus: %(n)s"
+
+#: main/templates/main/backup.html
+msgid ""
+"Backup iha dadus database hotu (kazu, legál, utilizador…). Foto no dokumentu"
+" (media) la tama — backup ketak liu husi cPanel. Download backup ba fatin "
+"seguru (komputador / Google Drive) dala ida kada semana."
+msgstr ""
+"Backup berisi semua data database (kasus, legal, pengguna…). Foto dan "
+"dokumen (media) tidak termasuk — backup terpisah lewat cPanel. Unduh backup "
+"ke tempat aman (komputer / Google Drive) seminggu sekali."
+
+#: main/views_backup.py
+msgid "Backup kria ona: %(n)s"
+msgstr "Backup dibuat: %(n)s"
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Backup seguransa (dadus molok restore): %(s)s"
+msgstr "Backup pengaman (data sebelum restore): %(s)s"
+
+#: main/templates/main/backup.html
+msgid ""
+"Dadus hotu agora sei troka ho dadus backup %(d)s. Dadus ne'ebé hatama hafoin"
+" data ne'e LAKON. Sistema kria backup seguransa uluk. Utilizador hotu tenke "
+"login fali."
+msgstr ""
+"Semua data sekarang akan diganti dengan data backup %(d)s. Data yang diinput"
+" setelah tanggal itu HILANG. Sistem membuat backup pengaman dulu. Semua "
+"pengguna harus login lagi."
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Database troka ona ho dadus husi <b>%(n)s</b>."
+msgstr "Database sudah diganti dengan data dari <b>%(n)s</b>."
+
+#: main/templates/main/backup.html
+msgid "File .json.gz husi SIBAR (máximu %(n)s MB)."
+msgstr "File .json.gz dari SIBAR (maksimal %(n)s MB)."
+
+#: main/templates/main/backup.html
+msgid "File backup"
+msgstr "File backup"
+
+#: main/backup.py
+msgid "File backup la hetan."
+msgstr "File backup tidak ditemukan."
+
+#: main/backup.py
+msgid "File backup la iha dadus SIBAR (utilizador / kazu)."
+msgstr "File backup tidak berisi data SIBAR (pengguna / kasus)."
+
+#: main/views_backup.py
+msgid "File backup upload ona: %(n)s. Klik \"Restore\" iha liña ne'e atu hatama."
+msgstr ""
+"File backup diunggah: %(n)s. Klik \"Restore\" pada baris itu untuk "
+"memulihkan."
+
+#: main/backup.py
+msgid "File boot liu (máximu %(n)s MB)."
+msgstr "File terlalu besar (maksimal %(n)s MB)."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR (.json.gz) válidu."
+msgstr "File bukan backup SIBAR (.json.gz) yang valid."
+
+#: main/backup.py
+msgid "File la'ós backup SIBAR válidu."
+msgstr "File bukan backup SIBAR yang valid."
+
+#: main/views_backup.py
+msgid "Fulan"
+msgstr "Bulanan"
+
+#: main/templates/main/backup.html
+msgid "Hakerek RESTORE"
+msgstr "Ketik RESTORE"
+
+#: main/templates/main/backup.html
+msgid "Hamoos file backup ne'e?"
+msgstr "Hapus file backup ini?"
+
+#: main/views_backup.py
+msgid "Hili file backup (.json.gz)."
+msgstr "Pilih file backup (.json.gz)."
+
+#: main/templates/main/backup.html
+msgid "Hotu"
+msgstr "Semua"
+
+#: main/templates/main/backup.html
+msgid "Ita-nia password"
+msgstr "Password Anda"
+
+#: main/templates/main/backup.html
+msgid "Kria backup database agora?"
+msgstr "Buat backup database sekarang?"
+
+#: main/templates/main/backup.html
+msgid "Lista backup"
+msgstr "Daftar backup"
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Login"
+msgstr "Login"
+
+#: main/views_backup.py
+msgid "Loron"
+msgstr "Harian"
+
+#: main/views_backup.py
+msgid "Manual"
+msgstr "Manual"
+
+#: main/views_backup.py
+msgid "Molok restore"
+msgstr "Sebelum restore"
+
+#: main/templates/main/backup.html
+msgid "Restore"
+msgstr "Restore"
+
+#: main/templates/main/backup.html
+msgid "Restore agora"
+msgstr "Restore sekarang"
+
+#: main/views_backup.py
+msgid "Restore falla (dadus la muda): %(e)s"
+msgstr "Restore gagal (data tidak berubah): %(e)s"
+
+#: main/views_backup.py
+msgid "Restore kansela: hakerek RESTORE no ita-nia password ho loos."
+msgstr "Restore dibatalkan: ketik RESTORE dan password Anda dengan benar."
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Restore remata"
+msgstr "Restore selesai"
+
+#: main/templates/main/backup.html
+msgid "Seidauk iha backup. Klik \"Backup agora\"."
+msgstr "Belum ada backup. Klik \"Backup sekarang\"."
+
+#: main/templates/main/backup_restore_ok.html
+msgid "Sesaun hotu remata. Favor login fali."
+msgstr "Semua sesi berakhir. Silakan login lagi."
+
+#: main/templates/main/backup.html
+msgid "Tamañu"
+msgstr "Ukuran"
+
+#: main/templates/main/backup.html
+msgid "Upload backup"
+msgstr "Unggah backup"
+
+#: main/templates/main/backup.html
+msgid "kada loron (cron knaar_loron)"
+msgstr "setiap hari (cron knaar_loron)"
+
+#: main/templates/main/backup.html
+msgid "loron 1 kada fulan"
+msgstr "tanggal 1 setiap bulan"
+
+#: main/templates/main/backup.html
+msgid "rai %(n)s ikus"
+msgstr "simpan %(n)s terakhir"
+
+#: main/templates/main/backup.html
+msgid "sistema kria automátiku molok restore ida-idak (seguransa)"
+msgstr "sistem membuat otomatis sebelum setiap restore (pengaman)"

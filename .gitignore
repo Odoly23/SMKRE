@@ -19,6 +19,9 @@ logs/*.log*
 # Konfigurasaun rahasia
 .env
 
+# Backup database (dadus pesoál)
+backup/
+
 # Editor / OS
 .vscode/
 .idea/

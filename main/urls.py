@@ -1,7 +1,7 @@
 from django.urls import path
 from django.views.generic import RedirectView
 from users.views import account_v
-from . import views, views_hamoos
+from . import views, views_hamoos, views_backup
 
 urlpatterns = [
 	path('', views.home, name='home'),
@@ -15,4 +15,11 @@ urlpatterns = [
 	path('offline/', views.offline_page, name='offline-page'),
 	path('media/<path:path>', views.protected_media, name='protected-media'),
 	path('hamoos/<str:tipu>/<uuid:pk>/', views_hamoos.hamoos, name='hamoos'),     # Superadmin de'it
+	# Backup / restore database (Sekretariadu / Superadmin)
+	path('backup/', views_backup.backupLista, name='backup-lista'),
+	path('backup/kria/', views_backup.backupKria, name='backup-kria'),
+	path('backup/upload/', views_backup.backupUpload, name='backup-upload'),
+	path('backup/<str:naran>/download/', views_backup.backupDownload, name='backup-download'),
+	path('backup/<str:naran>/restore/', views_backup.backupRestore, name='backup-restore'),
+	path('backup/<str:naran>/hamoos/', views_backup.backupHamoos, name='backup-hamoos'),
 ]

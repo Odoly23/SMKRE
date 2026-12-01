@@ -13,3 +13,8 @@ class Command(BaseCommand):
 		self.stdout.write(f'Autorizasaun offline: {check_offline_permission()}')
 		self.stdout.write(f'Prazu legál: {lembra_prazu()}')
 		self.stdout.write(f'Limpeza kazu: {limpeza_automatiku()}')
+		from main.backup import automatiku
+		try:
+			self.stdout.write(f'Backup database: {automatiku()}')      # loron + fulan (loron 1) + tinan (1 Janeiru)
+		except Exception as e:                                         # backup falla la para knaar seluk
+			self.stderr.write(f'Backup database FALLA: {e}')
