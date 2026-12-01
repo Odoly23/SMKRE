@@ -542,7 +542,7 @@ def konfirma(imp, user, pilih=None):
 		d = r['dadus']
 		if pilih is not None:                              # Admin hili iha pratinjau
 			d['konsentimentu'] = r['lina'] in pilih['konsentimentu']
-			d['la_publika'] = not (d['konsentimentu'] and r['lina'] in pilih['portal'])
+			d['la_publika'] = r['lina'] not in pilih['portal']   # portal: hanesan input manuál (hotu, exetu "La publika")
 		verifikadu = d.get('verifikadu')                   # "Verified" iha Airtable → Verifikadu (hein Superadmin aprova)
 		kazu = Kazu(
 			titulu=d['titulu'], status=VERIFIED if verifikadu else SYNCED, synced_at=timezone.now(),

@@ -6534,3 +6534,11 @@ msgstr "restore needs psql"
 #: main/templates/main/backup.html
 msgid "sempre (bele restore iha servidor saida de'it)"
 msgstr "always (can be restored on any server)"
+
+#: kazu/templates/kazu/import_detail.html
+msgid ""
+"Portal: kazu hotu ne'ebé marka mosu iha portal públiku (agregadu, la iha "
+"naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+msgstr ""
+"Portal: all ticked cases appear on the public portal (aggregated, no names)."
+" Untick cases the community asked \"Do not publish\"."

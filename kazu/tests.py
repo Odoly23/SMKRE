@@ -927,7 +927,30 @@ class PortalKonsentimentuTest(KazuBase):
 				{'pilih_portal': '1', 'konsentimentu': [lina1], 'portal': [lina1, imp.dadus[1]['lina']]})
 		k1, k2 = Kazu.objects.get(referensia_rbr='RBR/7'), Kazu.objects.get(referensia_rbr='RBR/9')
 		self.assertEqual((k1.konsentimentu, k1.la_publika), (True, False))
-		self.assertEqual((k2.konsentimentu, k2.la_publika), (False, True))   # portal la bele laiha konsentimentu
+		self.assertEqual((k2.konsentimentu, k2.la_publika), (False, False))  # portal la depende ba konsentimentu
+
+	def test_import_laiha_konsentimentu_mosu_iha_portal(self):
+		# hanesan input manuál: kazu import mosu iha portal, exetu "La publika = Sin"
+		from kazu.importa import konfirma
+		ref2 = {**self.LINA, 'Numero Referensia Kazu (auto)': 'RBR/9', 'Identifikasaun kazu': 'RBR/9_x', 'La publika iha portal': 'Sin'}
+		imp = self.upload(self.csv([self.LINA, ref2]))
+		konfirma(imp, self.admin)
+		self.assertFalse(Kazu.objects.get(referensia_rbr='RBR/7').la_publika)
+		self.assertTrue(Kazu.objects.get(referensia_rbr='RBR/9').la_publika)
+
+	def test_hadia_portal_import_tuan(self):
+		from io import StringIO
+		from django.core.management import call_command
+		from kazu.importa import konfirma
+		ref2 = {**self.LINA, 'Numero Referensia Kazu (auto)': 'RBR/9', 'Identifikasaun kazu': 'RBR/9_x', 'La publika iha portal': 'Sin'}
+		imp = self.upload(self.csv([self.LINA, ref2]))
+		konfirma(imp, self.admin)
+		Kazu.objects.update(la_publika=True)                     # simula regra tuan (laiha konsentimentu → subar)
+		call_command('hadia_portal_import', stdout=StringIO())
+		self.assertTrue(Kazu.objects.get(referensia_rbr='RBR/7').la_publika)      # haree de'it
+		call_command('hadia_portal_import', aplika=True, stdout=StringIO())
+		self.assertFalse(Kazu.objects.get(referensia_rbr='RBR/7').la_publika)
+		self.assertTrue(Kazu.objects.get(referensia_rbr='RBR/9').la_publika)      # Excel "La publika = Sin"
 
 	def test_hafoin_import_hatudu_no_subar(self):
 		from kazu.importa import konfirma

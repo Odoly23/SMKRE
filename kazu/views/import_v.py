@@ -139,13 +139,13 @@ def KazuLokasaun(request, uuid):
 @allowed_users(allowed_roles=ROLE_IMPORT_KAZU)
 @require_POST
 def KazuImportPortal(request, uuid):
-	# Hafoin import: Admin hili kazu → konsentimentu Sin + hatudu iha portal, ka subar husi portal
+	# Hafoin import: Admin hili kazu → hatudu iha portal, ka subar husi portal ("La publika")
 	imp = get_object_or_404(KazuImport, pk=uuid, status=KazuImport.REMATA)
 	asaun = request.POST.get('asaun')
 	kazu = imp.kazu_set.filter(pk__in=request.POST.getlist('kazu'))
 	if asaun not in ('hatudu', 'subar') or not kazu:
 		messages.warning(request, _('Hili kazu ida ka liu.'))
 		return redirect('kazu-import-detail', uuid=uuid)
-	n = sum(muda_portal(k, request.user, True if asaun == 'hatudu' else k.konsentimentu, asaun == 'hatudu', _('husi import %(f)s') % {'f': imp.naran_file}) for k in kazu)
+	n = sum(muda_portal(k, request.user, k.konsentimentu, asaun == 'hatudu', _('husi import %(f)s') % {'f': imp.naran_file}) for k in kazu)
 	messages.success(request, (_('Kazu %(n)s sei mosu iha portal (hafoin aprova).') if asaun == 'hatudu' else _('Kazu %(n)s la mosu tan iha portal.')) % {'n': n})
 	return redirect('kazu-import-detail', uuid=uuid)

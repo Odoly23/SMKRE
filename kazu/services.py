@@ -120,10 +120,11 @@ def _historia(kazu, user, antes, foun, nota='', tipu=KazuHistoria.DADUS):
 
 
 def muda_portal(kazu, user, konsentimentu, publika, nota=''):
-	"""Admin / Superadmin: konsentimentu + hatudu kazu iha portal públiku. Publika presiza konsentimentu."""
+	"""Admin / Superadmin: konsentimentu + hatudu kazu iha portal públiku (agregadu). Portal la depende ba konsentimentu
+	— hanesan input manuál: kazu hotu mosu, exetu marka "La publika"."""
 	if c_user_group(user) not in ROLE_PORTAL:
 		raise PermissionDenied
-	konsentimentu, publika = bool(konsentimentu), bool(publika and konsentimentu)
+	konsentimentu, publika = bool(konsentimentu), bool(publika)
 	if kazu.konsentimentu == konsentimentu and kazu.la_publika == (not publika):
 		return False
 	kazu.konsentimentu, kazu.la_publika = konsentimentu, not publika

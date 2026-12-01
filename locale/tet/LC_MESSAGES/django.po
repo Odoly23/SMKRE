@@ -6633,3 +6633,11 @@ msgstr "restore presiza psql"
 #: main/templates/main/backup.html
 msgid "sempre (bele restore iha servidor saida de'it)"
 msgstr "sempre (bele restore iha servidor saida de'it)"
+
+#: kazu/templates/kazu/import_detail.html
+msgid ""
+"Portal: kazu hotu ne'ebé marka mosu iha portal públiku (agregadu, la iha "
+"naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+msgstr ""
+"Portal: kazu hotu ne'ebé marka mosu iha portal públiku (agregadu, la iha "
+"naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."

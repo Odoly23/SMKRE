@@ -6518,3 +6518,12 @@ msgstr "restore perlu psql"
 #: main/templates/main/backup.html
 msgid "sempre (bele restore iha servidor saida de'it)"
 msgstr "selalu (bisa restore di server mana saja)"
+
+#: kazu/templates/kazu/import_detail.html
+msgid ""
+"Portal: kazu hotu ne'ebé marka mosu iha portal públiku (agregadu, la iha "
+"naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+msgstr ""
+"Portal: semua kasus yang dicentang tampil di portal publik (agregat, tanpa "
+"nama). Hapus centang untuk kasus yang diminta komunitas \"Jangan "
+"publikasi\"."
