@@ -85,9 +85,9 @@ class SesaunUnikuMiddleware:
 			rec = SesaunAtivu.objects.filter(user=user).first()
 			token = request.session.get(TOKEN)
 			agora = timezone.now()
-			if rec is None or token is None:             # sesaun uluk deploy (la iha token): rejista
+			if rec is None:                              # sesaun uluk deploy (seidauk iha rejistu): rejista
 				rejista(user, request)
-			elif rec.token != token:                     # dispozitivu seluk tama / Admin taka sesaun
+			elif token is None or rec.token != token:    # dispozitivu seluk tama / Admin taka sesaun / sesaun tuan
 				logout(request)
 				messages.warning(request, _('Sesaun remata: konta ne\'e login iha dispozitivu seluk ka Admin taka sesaun.'))
 				return redirect('login')

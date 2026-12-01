@@ -190,6 +190,33 @@
 		});
 	});
 
+	// ── Butaun "mata" iha kampu password: hatudu / subar password ──
+	document.querySelectorAll('input[type="password"]:not([data-la-iha-mata])').forEach(function (inp) {
+		var grupu = document.createElement('div');
+		grupu.className = 'input-group';
+		inp.parentNode.insertBefore(grupu, inp);
+		grupu.appendChild(inp);
+		var apend = document.createElement('div');
+		apend.className = 'input-group-append';
+		var b = document.createElement('button');
+		b.type = 'button';
+		b.className = 'btn btn-outline-secondary js-mata';
+		b.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Show password' : 'Hatudu password');
+		b.setAttribute('aria-pressed', 'false');
+		b.tabIndex = 0;
+		b.innerHTML = '<i class="fa fa-eye" aria-hidden="true"></i>';
+		apend.appendChild(b);
+		grupu.appendChild(apend);
+		b.addEventListener('click', function () {
+			var hatudu = inp.type === 'password';
+			inp.type = hatudu ? 'text' : 'password';
+			b.setAttribute('aria-pressed', hatudu ? 'true' : 'false');
+			b.querySelector('i').className = 'fa ' + (hatudu ? 'fa-eye-slash' : 'fa-eye');
+			inp.focus();
+		});
+		if (inp.form) inp.form.addEventListener('submit', function () { inp.type = 'password'; });   // la rai iha autocomplete testu
+	});
+
 	// ── PWA: registu service worker ──
 	if ('serviceWorker' in navigator && document.body.dataset.sw) {
 		window.addEventListener('load', function () {

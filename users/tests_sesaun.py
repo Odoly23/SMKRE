@@ -85,3 +85,29 @@ class TabCsrfTest(TestCase):
 		r = c.post(reverse('login'), {'username': 'x@teste.tl', 'password': 'x'})
 		self.assertEqual(r.status_code, 403)
 		self.assertContains(r, 'RbR-CSRF', status_code=403)
+
+
+class SesaunTuanTest(TestCase):
+	# sesaun antes update (la iha token) la bele foti fatin login foun
+	def setUp(self):
+		setup_master()
+		self.u = make_user(ADMIN, email='adm@teste.tl')
+
+	def test_sesaun_la_iha_token_sai(self):
+		a, b = Client(), Client()
+		a.force_login(self.u)
+		s = a.session; s.pop('sesaun_id', None); s.save()          # simula sesaun tuan (antes update):
+		SesaunAtivu.objects.filter(user=self.u).delete()           # la iha token, la iha rejistu
+		b.post(reverse('login'), {'username': 'adm@teste.tl', 'password': PASSWORD})   # login foun
+		token_b = SesaunAtivu.objects.get(user=self.u).token
+		a.get(reverse('home'))                                     # sesaun tuan → sai
+		self.assertEqual(SesaunAtivu.objects.get(user=self.u).token, token_b)
+		self.assertNotIn('_auth_user_id', a.session)
+		self.assertEqual(b.get(reverse('home')).status_code, 200)  # login foun kontinua
+
+	def test_cek_sesaun(self):
+		from io import StringIO
+		from django.core.management import call_command
+		Client().post(reverse('login'), {'username': 'adm@teste.tl', 'password': PASSWORD})
+		out = StringIO(); call_command('cek_sesaun', stdout=out)
+		self.assertIn('ATIVU', out.getvalue())

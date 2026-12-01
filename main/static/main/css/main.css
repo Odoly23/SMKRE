@@ -441,3 +441,6 @@ body.smkre-map-full-body { overflow: hidden; }
 @media (max-width: 575.98px) { .tbl-dash { font-size: .82rem; } .dash-stat h4 { font-size: 1.2rem; } }
 /* Zona hamoos (Superadmin) */
 .hamoos-zona { border: 1px dashed #dc3545; border-radius: 12px; background: #fff7f7; }
+/* Butaun mata (hatudu password) */
+.js-mata { min-height: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.input-group > .form-control:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }

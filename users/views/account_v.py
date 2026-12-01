@@ -103,8 +103,7 @@ class UserLoginView(auth_views.LoginView):
 			form.add_error(None, _('Konta ne\'e login hela iha dispozitivu seluk (%(d)s, IP %(ip)s, ativu ikus %(t)s). Logout uluk iha dispozitivu ne\'e, ka kontaktu Admin atu taka sesaun.') % {
 				'd': rec.dispozitivu, 'ip': rec.ip or '-', 't': timezone.localtime(rec.last_seen).strftime('%d/%m/%Y %H:%M')})
 			return self.form_invalid(form)
-		response = super().form_valid(form)        # login() → session_key foun
-		sesaun.rejista(user, self.request)
+		response = super().form_valid(form)        # login() → session_key foun; signal user_logged_in → sesaun.rejista
 		self._tab = sesaun.tab_foun(self.request)
 		response['Location'] = self.get_success_url()
 		logger.info(f'Login: {user.username} IP {get_client_ip(self.request)}')
