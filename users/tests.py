@@ -143,6 +143,22 @@ class RBACTest(TestCase):
 			self.client.force_login(make_user(role))
 			self.assertEqual(self.client.get(reverse('pesoal-list')).status_code, 403)
 
+	def test_investigador_hatene_link_maibe_labele_asesu_utilizador(self):
+		# hatene link (URL) la sufisiente: pájina jestaun utilizador hotu 403, dadus la muda
+		alvo = make_user(ADMIN, email='alvo@teste.tl')
+		p = alvo.pesoaluser.pesoal
+		self.client.force_login(make_user(INVESTIGADOR))
+		urls = [reverse('pesoal-list'), reverse('pesoal-add'), reverse('offline-list'), reverse('offline-give'),
+			reverse('hamoos', args=['utilizador', p.uuid])] + \
+			[reverse(n, args=[p.uuid]) for n in ('pesoal-detail', 'pesoal-update', 'user-reset-password', 'user-activate', 'user-taka-sesaun')]
+		for url in urls:
+			self.assertEqual(self.client.get(url).status_code, 403, url)
+			self.assertEqual(self.client.post(url, {'konfirma': '1', 'name': 'Hack'}).status_code, 403, url)
+		p.refresh_from_db(); alvo.refresh_from_db()
+		self.assertTrue(alvo.is_active)
+		self.assertNotEqual(p.name, 'Hack')
+		self.assertEqual(self.client.get(reverse('user-account')).status_code, 200)   # nia konta rasik: OK
+
 	def test_utilizador_la_iha_group_la_500(self):
 		u = User.objects.create_user(username='sein@teste.tl', password=PASSWORD)
 		self.client.force_login(u)
