@@ -1,3 +1,4 @@
+from urllib.parse import urlencode
 # middleware.py
 from django.conf import settings
 from django.shortcuts import redirect
@@ -53,7 +54,7 @@ class NoBackAfterLogout(MiddlewareMixin):
 
 class ForceChangePasswordMiddleware(MiddlewareMixin):
 	# Utilizador foun ka hafoin reset → tenke troka password uluk antes uza sistema
-	ALLOWED_NAMES = ('user-change-password', 'user-change-password-done', 'logout', 'set-language')
+	ALLOWED_NAMES = ('user-change-password', 'user-change-password-done', 'logout', 'set-language', 'login')   # login: tab foun (?tab=1)
 
 	def process_view(self, request, view_func, view_args, view_kwargs):
 		user = request.user
@@ -64,7 +65,10 @@ class ForceChangePasswordMiddleware(MiddlewareMixin):
 			match = request.resolver_match
 			if match and match.url_name in self.ALLOWED_NAMES:
 				return None
-			return redirect('user-change-password')
+			# lori ID tab (?_tab=) → tab_sesaun.js rai iha tab ne'e (la'ós loop login ↔ troka password)
+			url = reverse('user-change-password')
+			tab = request.GET.get('_tab')
+			return redirect(url + '?' + urlencode({'_tab': tab}) if tab else url)
 		return None
 
 

@@ -112,6 +112,17 @@ class LoginSeguransaTest(TestCase):
 
 
 class ForceChangePasswordTest(TestCase):
+	def test_redirect_lori_id_tab_la_loop(self):
+		# login → /?_tab=X → troka password tenke lori _tab (tab_sesaun.js) — la'ós loop login ↔ troka password
+		from config.rbac import ANALISTA
+		self.client.logout()                          # setUp login ona ho utilizador seluk
+		u = make_user(ANALISTA, email='ana@teste.tl', must_change=True)
+		r = self.client.post(reverse('login'), {'username': u.username, 'password': PASSWORD, 'website': ''})
+		r = self.client.get(r['Location'])
+		self.assertEqual(r.status_code, 302)
+		self.assertIn(reverse('user-change-password') + '?_tab=', r['Location'])
+		self.assertEqual(self.client.get(reverse('login') + '?tab=1').status_code, 200)     # tab foun bele hatama password
+
 	def setUp(self):
 		setup_master()
 		self.user = make_user(INVESTIGADOR, must_change=True, password=settings.DEFAULT_PASSWORD)
