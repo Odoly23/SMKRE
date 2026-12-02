@@ -174,7 +174,7 @@ class MapaTest(ReportBase):
 		self.client.force_login(self.analista)
 		r = self.client.get(reverse('report-mapa'))
 		self.assertEqual(r.status_code, 200)
-		self.assertEqual(len(r.context['mapobjects']), 4)                # rascunho no kanseladu la tama
+		self.assertEqual(len(r.context['pontu']['p']), 4)                # rascunho no kanseladu la tama
 		self.assertEqual(dict((m.code, n) for m, n in r.context['munobjects'])['DIL'], 3)
 		self.assertContains(r, 'L.control.layers')
 
@@ -183,7 +183,8 @@ class MapaTest(ReportBase):
 		self.client.force_login(self.analista)
 		r = self.client.get(reverse('report-mapa'))
 		self.assertNotIn(b'<img src=x onerror', r.content)
-		self.assertIn(b'\\u0026lt\\u003Bimg', r.content)
+		self.assertIn(b'\\u003Cimg src=x onerror', r.content)          # json_script: la sai husi <script>
+		self.assertContains(r, 'function esc(')                          # popup: browser escape testu hotu
 
 
 class LiveTest(TestCase):

@@ -21,7 +21,7 @@ CACHE_SEG = 60
 # chave cache tuir utilizador (kazu ne'ebé nia bele haree) no filtru GET
 def _chave_cache(prefix, request):
 	bruto = f'{request.user.pk}:{request.GET.urlencode()}'
-	return f'{prefix}:{hashlib.md5(bruto.encode()).hexdigest()}'
+	return f'{prefix}:{hashlib.md5(bruto.encode(), usedforsecurity=False).hexdigest()}'
 
 
 # kalkula dadus todan dashboard (query GROUP BY) — rezultadu rai iha cache

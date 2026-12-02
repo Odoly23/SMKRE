@@ -11,6 +11,7 @@
 	data-l-zoom="{% trans "Haree uma besik" %}" data-l-ha-u="{% trans "Ha'u-nia fatin" %}"
 	data-l-besik="{% trans "kazu iha raiu 1 km husi ita" %}" data-l-gps-erru="{% trans "Labele hetan ita-nia fatin. Loke GPS no fó autorizasaun ba browser." %}"></div>
 
+{{ pontu|json_script:"mapa-pontu" }}
 <!-- maps script -->
 <script src="{% static 'main/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'main/leaflet/leaflet.markercluster.js' %}"></script>
@@ -20,11 +21,19 @@
 var L_ = document.getElementById('mapa').dataset;
 
 // [lat, lng, popup, status kazu, urjente]
-var addressPoints = [
-	{% for i in mapobjects %}
-	[{{ i.latitude|unlocalize }}, {{ i.longitude|unlocalize }}, "{% if i.fotos %}<img src='{{ i.fotos.0.file.url }}' class='map-foto' alt=''>{% endif %}<h6 class='mb-1'>{{ i.kode|js_html }}{% if i.urjente %} <span class='badge badge-urjente'>URJENTE</span>{% endif %}</h6>{% trans "Fatin" %} : <a href='{% url 'kazu-detail' i.pk %}'>{% if i.suku %}{{ i.suku.name|js_html }}, {% endif %}{% if i.postu %}{{ i.postu.name|js_html }}, {% endif %}{{ i.munisipiu.name|js_html }}</a><br/>{% trans "Tipu" %} : {% for t in i.tipu_konflitu.all %}{{ t.name|js_html }}{% if not forloop.last %}, {% endif %}{% endfor %}<br/>{% trans "Uma-kain" %} : {{ i.total_uma_kain }}<br/>{% trans "Desizaun RbR" %} : {{ i.get_desizaun_display|js_html }}<br/>{% trans "Status Dadus" %} : {{ i.get_status_display|js_html }}<br/><a class='btn btn-sm btn-rbr mt-1' href='{% url 'kazu-detail' i.pk %}'>{% trans "Haree Detalla" as t %}{{ t|js_html }}</a>", "{{ i.desizaun }}", {{ i.urjente|yesno:"true,false" }}],
-	{% endfor %}
-];
+// pin: [lat, lng, kode, urjente, foto, pk, fatin, tipu, uma-kain, desizaun, label desizaun, label status]
+var PONTU = JSON.parse(document.getElementById('mapa-pontu').textContent);
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+function popupHtml(p) {
+	var l = PONTU.l, url = esc(PONTU.url.replace('{pk}', p[5]));
+	return (p[4] ? "<img src='" + esc(p[4]) + "' class='map-foto' alt=''>" : '') +
+		"<h6 class='mb-1'>" + esc(p[2]) + (p[3] ? " <span class='badge badge-urjente'>URJENTE</span>" : '') + '</h6>' +
+		esc(l.fatin) + " : <a href='" + url + "'>" + esc(p[6]) + '</a><br/>' + esc(l.tipu) + ' : ' + esc(p[7]) + '<br/>' +
+		esc(l.uma) + ' : ' + esc(p[8]) + '<br/>' + esc(l.des) + ' : ' + esc(p[10]) + '<br/>' + esc(l.st) + ' : ' + esc(p[11]) +
+		"<br/><a class='btn btn-sm btn-rbr mt-1' href='" + url + "'>" + esc(l.det) + '</a>';
+}
+// [lat, lng, pin, desizaun, urjente]
+var addressPoints = PONTU.p.map(function (p) { return [p[0], p[1], p, p[9], p[3]]; });
 
 // Hotspot: code munisípiu → [total, lat, lng, naran]
 var munTotal = {
@@ -111,13 +120,12 @@ Object.keys(statusKazu).forEach(function (code) {
 });
 for (var i = 0; i < addressPoints.length; i++) {
 	var a = addressPoints[i];
-	var title = a[2];
 	var grupu = markers[a[3]];
 	if (!grupu || !isFinite(a[0]) || !isFinite(a[1]) || a[0] === null || a[1] === null) continue;   // GPS la válidu: hakat
 	var marker = L.marker(new L.LatLng(a[0], a[1]), {
 		icon: a[4] ? redIcon : grupu.icon
 	});
-	marker.bindPopup(title + butaunZoom(a[0], a[1]), {maxWidth: 260});
+	marker.bindPopup((function (a) { return function () { return popupHtml(a[2]) + butaunZoom(a[0], a[1]); }; })(a), {maxWidth: 260});   // popup kria bainhira klik
 	grupu.addLayer(marker);
 }
 Object.keys(markers).forEach(function (code) { map.addLayer(markers[code]); });

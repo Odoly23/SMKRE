@@ -27,7 +27,7 @@ def _versaun_aset():
 			st = os.stat(f)
 			partes.append(f'{int(st.st_mtime)}{st.st_size}')
 	import hashlib
-	return hashlib.md5('|'.join(partes).encode()).hexdigest()[:8]
+	return hashlib.md5('|'.join(partes).encode(), usedforsecurity=False).hexdigest()[:8]
 from report.models import LiveEkran
 
 ATUALIZA_SEG = 30
