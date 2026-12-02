@@ -23,8 +23,8 @@
 				{% csrf_token %}
 				<input type="hidden" name="language" value="{{ code }}">
 				<input type="hidden" name="next" value="{{ request.get_full_path }}">
-				<button type="submit" class="{% if code == LANGUAGE_CODE %}active{% endif %}" title="{{ name }}" aria-label="{{ name }}"{% if code == LANGUAGE_CODE %} aria-current="true"{% endif %}>
-					<img src="{% static 'main/images/flags/' %}{% if code == 'tet' %}tl{% elif code == 'en' %}gb{% else %}{{ code }}{% endif %}.svg" alt="" width="20" height="14"><span>{{ code|upper }}</span>
+				<button type="submit" class="{% if code == LANGUAGE_CODE %}active{% endif %}" title="{{ name }}"{% if code == LANGUAGE_CODE %} aria-current="true"{% endif %}>
+					{% if code == 'tet' %}<img src="{% static 'main/images/flags/tl.svg' %}"{% elif code == 'en' %}<img src="{% static 'main/images/flags/gb.svg' %}"{% elif code == 'pt' %}<img src="{% static 'main/images/flags/pt.svg' %}"{% else %}<img src="{% static 'main/images/flags/id.svg' %}"{% endif %} alt="" width="20" height="14"><span>{{ code|upper }}</span><span class="sr-only"> {{ name }}</span>
 				</button>
 			</form>
 			{% endfor %}
@@ -35,7 +35,7 @@
 <nav class="ld-nav" aria-label="{% trans "Menu" %}">
 	<div class="ld-nav-in">
 		<a class="ld-brand" href="{% url 'portal' %}">
-			<span class="ld-logo"><img src="{% static 'main/images/logo.png' %}" alt="Rede ba Rai" width="44" height="44"></span>
+			<span class="ld-logo"><picture><source srcset="{% static 'main/images/logo-88.webp' %}" type="image/webp"><img src="{% static 'main/images/logo-88.png' %}" alt="Rede ba Rai" width="44" height="44"></picture></span>
 			<span class="ld-brand-tx"><b>Rede ba Rai (RbR)</b><small>{% trans "Sistema Monitorizasaun Kazu Rai" %}</small></span>
 		</a>
 		<button class="ld-ham" type="button" id="ld-ham" aria-label="{% trans "Menu" %}" aria-expanded="false" aria-controls="ld-links"><i class="fa fa-bars"></i></button>
@@ -48,6 +48,7 @@
 	</div>
 </nav>
 
+<main id="konteudu">
 <!-- ══ Hero (slide uluk) + KPI: dadus verifikadu + konsentimentu de'it ══ -->
 <section class="ld-hero">
 	<div class="ld-hero-in">
@@ -107,6 +108,8 @@
 
 
 </div>
+
+</main>
 
 <!-- ══ Footer ══ -->
 <footer class="ld-footer">

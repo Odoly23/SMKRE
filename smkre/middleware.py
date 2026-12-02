@@ -41,7 +41,10 @@ class NoBackAfterLogout(MiddlewareMixin):
 
 	def process_response(self, request, response):
 		# Pájina ho login deit mak la bele rai iha cache (butaun "back")
-		if not request.path.startswith(SKIP_PATHS):
+		# portal públiku (vizitante sein login): la iha dadus privadu → browser bele uza "back" lalais (bfcache)
+		user = getattr(request, 'user', None)
+		publiku = request.path.startswith('/portal/') and not (user and user.is_authenticated)
+		if not request.path.startswith(SKIP_PATHS) and not publiku:
 			response['Cache-Control'] = 'no-cache, no-store, must-revalidate'
 			response['Pragma'] = 'no-cache'
 			response['Expires'] = '0'

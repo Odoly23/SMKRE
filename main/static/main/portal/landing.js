@@ -40,7 +40,11 @@
 
 	// ── Highcharts tema naroman ──
 	Highcharts.setOptions({
-		chart: { backgroundColor: 'transparent', style: { fontFamily: 'Lato, Arial, sans-serif' }, spacing: [6, 6, 6, 6] },
+		chart: { backgroundColor: 'transparent', style: { fontFamily: 'Lato, Arial, sans-serif' }, spacing: [6, 6, 6, 6],
+			events: { load: function () {   // SVG gráfiku: naran ba leitor ekran (titulu seksaun)
+				var svg = this.container.querySelector('svg'), sek = this.renderTo.closest('section'), h = sek && sek.querySelector('h2, h3');
+				if (svg) svg.setAttribute('aria-label', (h ? h.textContent : '').trim() || 'Gráfiku');
+			} } },
 		title: { text: null }, credits: { enabled: false }, legend: { enabled: false }, exporting: { enabled: false },
 		colors: [KOR.brand],
 		xAxis: { lineColor: KOR.linha, tickColor: KOR.linha, labels: { style: { color: KOR.ink2, fontSize: '12px' } } },
@@ -117,7 +121,7 @@
 			l.bindTooltip(esc(m.name || p.name) + ': <b>' + esc(m.label) + '</b> ' + esc(T.kazu), { sticky: true });
 			if (!label) return;
 			var c = l.getBounds().getCenter();
-			L.marker(c, { interactive: false, icon: L.divIcon({ className: 'mun-label', html: esc(m.name || p.name) + ' <b>' + esc(m.label) + '</b>', iconSize: null }) }).addTo(labelLayer);
+			L.marker(c, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'mun-label', html: esc(m.name || p.name) + ' <b>' + esc(m.label) + '</b>', iconSize: null }) }).addTo(labelLayer);
 		});
 	}
 	// kluster: área ~1 km ida = pontu ida (la iha kódigu, naran ka data kazu)
