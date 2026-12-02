@@ -6730,3 +6730,20 @@ msgstr "Superadmin: hapus → Lixeira (bisa di-restore)."
 #: users/templates/users/bloku.html
 msgid "Tentativa ikus"
 msgstr "Percobaan terakhir"
+
+#: kazu/views/import_v.py
+msgid "Kazu %(n)s sei mosu iha portal (hafoin verifika)."
+msgstr "%(n)s kasus akan tampil di portal (setelah diverifikasi)."
+
+#: kazu/views/status_v.py
+msgid "Kazu sei mosu hafoin verifika."
+msgstr "Kasus akan tampil setelah diverifikasi."
+
+#: kazu/templates/kazu/import_detail.html
+msgid ""
+"Portal: kazu ne'ebé marka mosu iha portal públiku hafoin verifika (agregadu,"
+" la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+msgstr ""
+"Portal: kasus yang dicentang tampil di portal publik setelah diverifikasi "
+"(agregat, tanpa nama). Hapus centang untuk kasus yang diminta komunitas "
+"\"Jangan publikasi\"."

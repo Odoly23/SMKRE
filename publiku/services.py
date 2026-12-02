@@ -1,7 +1,7 @@
 """
 Dadus portal públiku (fatin IDA deit). Regra privasidade:
 
-	1. Kazu hotu ne'ebé haruka ona ba server (hanesan ekran Live: la'ós rascunho HP ka kanseladu)
+	1. Kazu Verifikadu / Aprovadu / Remata de'it (kazu.models.STATUS_PORTAL) — kazu hein verifikasaun la tama
 	2. Exetu kazu ne'ebé Admin marka "La publika iha portal públiku"
 	   (KPI, mapa no gráfiku hotu uza baze IDA ne'e → númeru hotu hanesan)
 	3. Agregadu deit — la iha naran, foto, kódigu ka detalla kazu ida-idak
@@ -16,9 +16,8 @@ from django.db.models import Count, Sum, Max, Q
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from custom.models import Munisipiu, Suku, TipuKonflitu
-from kazu.models import Kazu, UmaKainAfetada, DRAFT, ONGOING, PENDING, CANCELED
+from kazu.models import Kazu, UmaKainAfetada, STATUS_PORTAL
 
-STATUS_LA_HARUKA = [DRAFT, ONGOING, PENDING, CANCELED]     # la tama (hanesan report.live._kazu)
 DESIMAL_LOKASAUN = 2                 # 0.01° ≈ 1.1 km — fatin aproksimadu deit
 CACHE_SEGUNDU = 600                  # production: minutu 10 (DEBUG: la iha cache, atu teste lokál haree kedas)
 
@@ -28,7 +27,7 @@ def limite():
 
 
 def portal_queryset():
-	return Kazu.objects.exclude(status__in=STATUS_LA_HARUKA).filter(la_publika=False)
+	return Kazu.objects.filter(status__in=STATUS_PORTAL, la_publika=False)
 
 
 def subar(n):

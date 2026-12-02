@@ -93,7 +93,7 @@ def KazuPortal(request, uuid):
 	if publika and not konsentimentu:
 		messages.warning(request, _('Kazu labele hatudu iha portal se laiha konsentimentu.'))
 	if muda_portal(objects, request.user, konsentimentu, publika):
-		messages.success(request, _('Portal públiku: rai ona.') + ('' if objects.iha_portal or not (publika and konsentimentu) else ' ' + _('Kazu sei mosu hafoin Superadmin aprova.')))
+		messages.success(request, _('Portal públiku: rai ona.') + ('' if objects.iha_portal or not (publika and konsentimentu) else ' ' + _('Kazu sei mosu hafoin verifika.')))
 	return redirect('kazu-detail', uuid=uuid)
 
 

@@ -6781,3 +6781,20 @@ msgstr "Superadmin: eliminar → Lixeira (pode restaurar)."
 #: users/templates/users/bloku.html
 msgid "Tentativa ikus"
 msgstr "Última tentativa"
+
+#: kazu/views/import_v.py
+msgid "Kazu %(n)s sei mosu iha portal (hafoin verifika)."
+msgstr "%(n)s casos aparecerão no portal (depois de verificados)."
+
+#: kazu/views/status_v.py
+msgid "Kazu sei mosu hafoin verifika."
+msgstr "O caso aparecerá depois de verificado."
+
+#: kazu/templates/kazu/import_detail.html
+msgid ""
+"Portal: kazu ne'ebé marka mosu iha portal públiku hafoin verifika (agregadu,"
+" la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+msgstr ""
+"Portal: os casos marcados aparecem no portal público depois de verificados "
+"(agregado, sem nomes). Desmarque os casos que a comunidade pediu \"Não "
+"publicar\"."

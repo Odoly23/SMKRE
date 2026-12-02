@@ -61,9 +61,9 @@ def desizaun_ctx():
 # Aparénsia butaun aksaun + testu modal (regra ativu/xave iha kazu.services.ACTIONS)
 BUTAUN_STILU = {
 	'verifika': {'label': _l('Verifika'), 'css': 'btn-verified', 'icon': 'fa-check',
-		'titulu': _l('Verifika kazu?'), 'mensajen': _l("Dadus sei ba Superadmin atu aprova.")},
+		'titulu': _l('Verifika kazu?'), 'mensajen': _l("Kazu sei mosu iha portal públiku (dadus agregadu) no ba Superadmin atu aprova.")},
 	'aprova':   {'label': _l('Aprova'), 'css': 'btn-success', 'icon': 'fa-check-circle',
-		'titulu': _l('Aprova kazu?'), 'mensajen': _l("Kazu sei mosu iha dashboard no portal públiku (dadus agregadu).")},
+		'titulu': _l('Aprova kazu?'), 'mensajen': _l("Kazu konfirma ona. Kontinua mosu iha dashboard no portal públiku (dadus agregadu).")},
 	'remata':   {'label': _l('Remata'), 'css': 'btn-dark', 'icon': 'fa-flag-checkered',
 		'titulu': _l('Remata kazu?'), 'mensajen': _l('Marka kazu ne\'e remata (kompensasaun selu ona).')},
 	'rejeita':  {'label': _l('Rejeita'), 'css': 'btn-danger', 'icon': 'fa-undo',

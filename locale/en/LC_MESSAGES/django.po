@@ -6750,3 +6750,19 @@ msgstr "Superadmin: delete → Trash (can be restored)."
 #: users/templates/users/bloku.html
 msgid "Tentativa ikus"
 msgstr "Last attempt"
+
+#: kazu/views/import_v.py
+msgid "Kazu %(n)s sei mosu iha portal (hafoin verifika)."
+msgstr "%(n)s cases will appear on the portal (after verification)."
+
+#: kazu/views/status_v.py
+msgid "Kazu sei mosu hafoin verifika."
+msgstr "The case will appear after verification."
+
+#: kazu/templates/kazu/import_detail.html
+msgid ""
+"Portal: kazu ne'ebé marka mosu iha portal públiku hafoin verifika (agregadu,"
+" la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+msgstr ""
+"Portal: ticked cases appear on the public portal after verification "
+"(aggregated, no names). Untick cases the community asked \"Do not publish\"."

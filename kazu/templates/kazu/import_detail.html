@@ -16,7 +16,7 @@
 	<div class="mr-auto mb-2 small">
 		<i class="fa fa-info-circle text-info"></i>
 		{% blocktrans with n=objects.total_ok %}Liña válidu {{ n }} sei sai kazu ho status "Hein Verifikasaun". Liña ho erru la tama — hadia iha Excel no upload fali.{% endblocktrans %}
-		<br><i class="fa fa-globe text-rbr"></i> {% trans "Portal: kazu hotu ne'ebé marka mosu iha portal públiku (agregadu, la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"." %}
+		<br><i class="fa fa-globe text-rbr"></i> {% trans "Portal: kazu ne'ebé marka mosu iha portal públiku hafoin verifika (agregadu, la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"." %}
 	</div>
 	<!-- Button trigger modal -->
 	<button type="button" class="btn btn-outline-secondary mb-2 mr-2" data-toggle="modal" data-target="#modal-kansela-import"><i class="fa fa-times"></i> {% trans "Kansela" %}</button>
@@ -54,7 +54,7 @@
 							<td><a href="{% url 'kazu-detail' k.pk %}">{{ k.kode }}</a></td>
 							<td>{% if k.suku %}{{ k.suku.name }}, {% endif %}{{ k.munisipiu.name }}</td>
 							<td>{{ k.get_status_display }}</td>
-							<td>{% if k.iha_portal %}<span class="badge badge-success"><i class="fa fa-globe"></i> {% trans "Mosu" %}</span>{% elif not k.la_publika %}<span class="badge badge-info" title="{{ k.portal_razaun }}">{% trans "Hein aprova" %}</span>{% else %}<span class="badge badge-secondary" title="{{ k.portal_razaun }}">{% trans "La mosu" %}</span>{% endif %}</td>
+							<td>{% if k.iha_portal %}<span class="badge badge-success"><i class="fa fa-globe"></i> {% trans "Mosu" %}</span>{% elif not k.la_publika %}<span class="badge badge-info" title="{{ k.portal_razaun }}">{% trans "Hein verifikasaun" %}</span>{% else %}<span class="badge badge-secondary" title="{{ k.portal_razaun }}">{% trans "La mosu" %}</span>{% endif %}</td>
 							<td>{% if k.gps_aproksimadu %}<a href="{% url 'kazu-lokasaun' k.pk %}" class="btn btn-sm btn-warning py-0"><i class="fa fa-map-marker"></i> {% trans "Hadia lokasaun" %}</a>{% else %}<span class="text-success"><i class="fa fa-check"></i> {% trans "Loos" %}</span>{% endif %}</td>
 						</tr>
 					{% endfor %}

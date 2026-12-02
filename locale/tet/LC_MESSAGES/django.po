@@ -6843,3 +6843,19 @@ msgstr "Superadmin: hamoos → Lixeira (bele restore)."
 #: users/templates/users/bloku.html
 msgid "Tentativa ikus"
 msgstr "Tentativa ikus"
+
+#: kazu/views/import_v.py
+msgid "Kazu %(n)s sei mosu iha portal (hafoin verifika)."
+msgstr "Kazu %(n)s sei mosu iha portal (hafoin verifika)."
+
+#: kazu/views/status_v.py
+msgid "Kazu sei mosu hafoin verifika."
+msgstr "Kazu sei mosu hafoin verifika."
+
+#: kazu/templates/kazu/import_detail.html
+msgid ""
+"Portal: kazu ne'ebé marka mosu iha portal públiku hafoin verifika (agregadu,"
+" la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+msgstr ""
+"Portal: kazu ne'ebé marka mosu iha portal públiku hafoin verifika (agregadu,"
+" la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."

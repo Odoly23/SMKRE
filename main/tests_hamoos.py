@@ -160,3 +160,18 @@ class KontaBlokuTest(TestCase):
 			self.client.force_login(u)
 			self.assertEqual(self.client.get(reverse('user-bloku')).status_code, 403)
 			self.assertEqual(self.client.post(reverse('user-bloku-loke'), {'username': self.inv.username}).status_code, 403)
+
+
+class PortalVerifikaduTest(TestCase):
+	# portal públiku: kazu Verifikadu / Aprovadu / Remata de'it
+	def test_hein_verifikasaun_la_tama(self):
+		from publiku.services import portal_queryset
+		setup_master()
+		inv = make_user(INVESTIGADOR)
+		liq = Munisipiu.objects.get(code='LIQ')
+		k = {st: Kazu.objects.create(munisipiu=liq, status=st, created_by=inv, kode=f'P-{st}') for st in
+			('DRAFT', 'SYNCED', 'VERIFIED', 'APPROVED', 'COMPLETED', 'REJECTED', 'FOLLOWUP', 'CANCELED')}
+		self.assertEqual(set(portal_queryset().values_list('status', flat=True)), {'VERIFIED', 'APPROVED', 'COMPLETED'})
+		self.assertFalse(k['SYNCED'].iha_portal)
+		self.assertTrue(k['VERIFIED'].iha_portal)
+		self.assertEqual(k['SYNCED'].portal_razaun, 'Seidauk verifika')

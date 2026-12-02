@@ -147,5 +147,5 @@ def KazuImportPortal(request, uuid):
 		messages.warning(request, _('Hili kazu ida ka liu.'))
 		return redirect('kazu-import-detail', uuid=uuid)
 	n = sum(muda_portal(k, request.user, k.konsentimentu, asaun == 'hatudu', _('husi import %(f)s') % {'f': imp.naran_file}) for k in kazu)
-	messages.success(request, (_('Kazu %(n)s sei mosu iha portal (hafoin aprova).') if asaun == 'hatudu' else _('Kazu %(n)s la mosu tan iha portal.')) % {'n': n})
+	messages.success(request, (_('Kazu %(n)s sei mosu iha portal (hafoin verifika).') if asaun == 'hatudu' else _('Kazu %(n)s la mosu tan iha portal.')) % {'n': n})
 	return redirect('kazu-import-detail', uuid=uuid)

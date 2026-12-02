@@ -16,7 +16,7 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from custom.models import Munisipiu, PostuAdministrativu, Suku, Aldeia, TipuKonflitu, TipuRai, EstraguPatrimoniu, NesesidadeUrjente
-from .opsaun import STATUS_CHOICES, STATUS_KAZU_CHOICES, STATUS_EDITABLE, DRAFT, ONGOING, PENDING, CANCELED, ABERTU, APPROVED, COMPLETED
+from .opsaun import STATUS_CHOICES, STATUS_KAZU_CHOICES, STATUS_EDITABLE, STATUS_PORTAL, DRAFT, ONGOING, PENDING, CANCELED, ABERTU, APPROVED, COMPLETED
 from config.softdelete import SoftDeleteModel
 
 
@@ -170,10 +170,10 @@ class Kazu(SoftDeleteModel):
 		return str(dict(DESIZAUN_RBR_CHOICES).get(self.desizaun, ''))
 
 	# kazu konta iha portal públiku (agregadu)? regra hanesan publiku.services.portal_queryset
-	# (haruka ona ba server, la kanseladu, la marka "La publika")
+	# (Verifikadu / Aprovadu / Remata, la marka "La publika")
 	@property
 	def iha_portal(self):
-		return self.status not in (DRAFT, ONGOING, PENDING, CANCELED) and not self.la_publika
+		return self.status in STATUS_PORTAL and not self.la_publika
 
 	# tanba sá kazu la mosu iha portal (testu badak ba Admin)
 	@property
@@ -185,6 +185,8 @@ class Kazu(SoftDeleteModel):
 			return _t('Kazu kanseladu')
 		if self.status in (DRAFT, ONGOING, PENDING):
 			return _t('Seidauk haruka ba server')
+		if self.status not in STATUS_PORTAL:
+			return _t('Seidauk verifika')
 		return ''
 
 	# total ema afetadu (soma uma-kain afetada hotu)

@@ -34,6 +34,7 @@ ENTIDADE_CHOICES = [
 RAI_UNIDADE_CHOICES = [('M2', _('Metru kuadradu (m²)')), ('HA', _('Hektar (ha)'))]
 
 STATUS_EDITABLE = [DRAFT, ONGOING, PENDING, REJECTED, FOLLOWUP]     # Investigadór bele edita
+STATUS_PORTAL = [VERIFIED, APPROVED, COMPLETED]                     # mosu iha portal públiku (verifika ona)
 STATUS_SUBMITTED = [SYNCED, VERIFIED, APPROVED, COMPLETED]
 
 # Status Kazu (prosesu kazu — Anexu A)
