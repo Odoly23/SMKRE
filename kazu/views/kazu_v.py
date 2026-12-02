@@ -241,11 +241,11 @@ def KazuUpdate(request, uuid):
 @allowed_users(allowed_roles=ROLE_INPUT_KAZU)
 def KazuIdLivre(request):
 	from django.http import JsonResponse
-	from kazu.kode import sujere_id
+	from kazu.kode import sujere_id, numeru_ikus
 	v = ' '.join((request.GET.get('id') or '').split())[:120]
-	if not v:
-		return JsonResponse({'livre': True})
-	if not Kazu.objects.filter(kode__iexact=v).exists():
-		return JsonResponse({'livre': True})
+	n_ikus, kode_ikus = numeru_ikus()
+	ikus = {'ikus_numeru': n_ikus, 'ikus_id': kode_ikus or '', 'tuir_mai': n_ikus + 1}   # ID to'o ne'ebé ona
+	if not v or not Kazu.objects.filter(kode__iexact=v).exists():
+		return JsonResponse({'livre': True, **ikus})
 	sujere, n = sujere_id(v)
-	return JsonResponse({'livre': False, 'sujere': sujere, 'numeru': n})
+	return JsonResponse({'livre': False, 'sujere': sujere, 'numeru': n, **ikus})

@@ -6659,3 +6659,39 @@ msgstr ""
 "Sistema baze dadus SIBAR dezenvolve ho apoiu finanseiru husi Uniaun "
 "Europeia, liuhusi projetu “Strengthening Civil Society to Promote Good "
 "Governance in Timor-Leste”, implementa husi konsórsiu Oxfam, MDI no KSI."
+
+#: kazu/forms.py
+msgid ""
+"ID Kazu \"%(k)s\" iha sistema ona. ID iha sistema to'o ona númeru %(i)s — "
+"kontinua ho ID ne'e: \"%(s)s\" (Numeru kazu %(n)s)."
+msgstr ""
+"ID Kazu \"%(k)s\" iha sistema ona. ID iha sistema to'o ona númeru %(i)s — "
+"kontinua ho ID ne'e: \"%(s)s\" (Numeru kazu %(n)s)."
+
+#: kazu/templates/kazu/form.html
+msgid "ID ne'e iha sistema ona. ID iha sistema to'o ona númeru"
+msgstr "ID ne'e iha sistema ona. ID iha sistema to'o ona númeru"
+
+#: kazu/templates/kazu/form.html
+msgid "Kontinua ho ID ne'e:"
+msgstr "Kontinua ho ID ne'e:"
+
+#: kazu/templates/kazu/form.html
+msgid "Kontinua ho númeru"
+msgstr "Kontinua ho númeru"
+
+#: kazu/forms.py
+msgid "Numeru kazu RBR/%(n)s iha sistema ona. Kontinua ho númeru %(l)s."
+msgstr "Numeru kazu RBR/%(n)s iha sistema ona. Kontinua ho númeru %(l)s."
+
+#: kazu/templates/kazu/form.html
+msgid "Númeru ikus iha sistema:"
+msgstr "Númeru ikus iha sistema:"
+
+#: kazu/templates/kazu/form.html
+msgid "Seidauk iha kazu ho númeru. Hahú ho númeru 1."
+msgstr "Seidauk iha kazu ho númeru. Hahú ho númeru 1."
+
+#: kazu/templates/kazu/form.html
+msgid "Uza númeru"
+msgstr "Uza númeru"

@@ -1093,3 +1093,13 @@ class IdSujestaunTest(KazuBase):
 		j = self.client.get(reverse('kazu-id-livre'), {'id': 'RBR/155__'}).json()
 		self.assertEqual((j['livre'], j['sujere'], j['numeru']), (False, 'RBR/156__', 156))
 		self.assertTrue(self.client.get(reverse('kazu-id-livre'), {'id': 'RBR/999_X'}).json()['livre'])
+
+	def test_id_ikus_no_kontinua_formatu_foun(self):
+		from kazu.kode import sujere_id
+		self.create_kazu('rai', id_kazu='RbR-40-Dili-Dom Aleixo-Fatuhada-05')
+		j = self.client.get(reverse('kazu-id-livre'), {'id': ''}).json()          # formuláriu loke: hatudu ID ikus
+		self.assertEqual((j['ikus_numeru'], j['ikus_id'], j['tuir_mai']), (40, 'RbR-40-Dili-Dom Aleixo-Fatuhada-05', 41))
+		self.assertEqual(sujere_id('RbR-40-Dili-Dom Aleixo-Fatuhada-05'), ('RbR-41-Dili-Dom Aleixo-Fatuhada-05', 41))
+		r = self.client.post(reverse('kazu-add'), self.form_data('rai', id_kazu='RbR-40-Dili-Dom Aleixo-Fatuhada-05'))
+		self.assertContains(r, 'RbR-41-Dili-Dom Aleixo-Fatuhada-05')
+		self.assertContains(r, 'númeru 40')

@@ -191,15 +191,36 @@
 	(function () {
 	  var inp = $("#id_id_kazu");
 	  if (!inp.length || inp.prop("disabled")) return;
-	  var box = $('<div class="small mt-1" id="id-kazu-info"></div>').insertAfter(inp);
+	  var ikusBox = $('<div class="small mt-1 text-muted" id="id-kazu-ikus"></div>').insertAfter(inp);
+	  var box = $('<div class="small mt-1" id="id-kazu-info"></div>').insertAfter(ikusBox);
+	  var butaun = function (testu, f) { return $('<button type="button" class="btn btn-sm btn-outline-rbr ml-1 my-1"></button>').text(testu).on("click", f); };
+	  // ID / númeru ikus iha sistema → kontinua husi ne'e (la tebak)
+	  function hatuduIkus(d) {
+		ikusBox.empty();
+		if (!d.ikus_numeru) { ikusBox.text("{% trans "Seidauk iha kazu ho númeru. Hahú ho númeru 1." %}"); return; }
+		ikusBox.append($('<i class="fa fa-info-circle"></i>'), " ", document.createTextNode("{% trans "Númeru ikus iha sistema:" %} "),
+		  $("<b></b>").text(d.ikus_numeru), d.ikus_id ? document.createTextNode(" (" + d.ikus_id + ")") : "",
+		  document.createTextNode(" · {% trans "Kontinua ho númeru" %} "), $("<b></b>").text(d.tuir_mai));
+		if (!$.trim($("#id_numeru_rbr").val())) butaun("{% trans "Uza númeru" %} " + d.tuir_mai, function () { $("#id_numeru_rbr").val(d.tuir_mai).trigger("change"); }).appendTo(ikusBox);
+	  }
+	  $.getJSON("{% url 'kazu-id-livre' %}", { id: "" }, hatuduIkus);
+	  var ultimu = null, seq = 0;
 	  inp.on("change blur", function () {
 		var v = $.trim(inp.val());
+		if (v === ultimu) return;                          // change + blur: verifika dala ida de'it
+		ultimu = v;
+		var meu = ++seq;
 		box.empty().removeClass("text-danger text-rbr");
 		if (!v) return;
 		$.getJSON("{% url 'kazu-id-livre' %}", { id: v }, function (d) {
+		  if (meu !== seq) return;                         // resposta tuan: la uza
+		  box.empty().removeClass("text-danger text-rbr");
+		  hatuduIkus(d);
 		  if (d.livre) { box.addClass("text-rbr").html('<i class="fa fa-check-circle"></i> ' + "{% trans "ID livre — bele uza." %}"); return; }
-		  box.addClass("text-danger").text("{% trans "ID ne'e iha sistema ona. Ita bele uza:" %} " + d.sujere + " · {% trans "ka Numeru kazu" %} " + d.numeru + " ");
-		  $('<button type="button" class="btn btn-sm btn-outline-rbr ml-1"></button>').text("{% trans "Uza ID ne'e" %}").on("click", function () {
+		  box.addClass("text-danger").append($('<i class="fa fa-exclamation-triangle"></i>'), " ",
+			document.createTextNode("{% trans "ID ne'e iha sistema ona. ID iha sistema to'o ona númeru" %} " + d.ikus_numeru + ". {% trans "Kontinua ho ID ne'e:" %} "),
+			$("<b></b>").text(d.sujere), document.createTextNode(" ({% trans "Numeru kazu" %} " + d.numeru + ")"));
+		  butaun("{% trans "Uza ID ne'e" %}", function () {
 			inp.val(d.sujere); $("#id_numeru_rbr").val(d.numeru); inp.trigger("change");
 		  }).appendTo(box);
 		});

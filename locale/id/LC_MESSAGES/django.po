@@ -6545,3 +6545,39 @@ msgstr ""
 "Sistem basis data SIBAR dikembangkan dengan dukungan dana dari Uni Eropa, "
 "melalui proyek “Strengthening Civil Society to Promote Good Governance in "
 "Timor-Leste”, yang dilaksanakan oleh konsorsium Oxfam, MDI dan KSI."
+
+#: kazu/forms.py
+msgid ""
+"ID Kazu \"%(k)s\" iha sistema ona. ID iha sistema to'o ona númeru %(i)s — "
+"kontinua ho ID ne'e: \"%(s)s\" (Numeru kazu %(n)s)."
+msgstr ""
+"ID Kasus \"%(k)s\" sudah ada. ID di sistem sudah sampai nomor %(i)s — "
+"lanjutkan dengan ID ini: \"%(s)s\" (Nomor kasus %(n)s)."
+
+#: kazu/templates/kazu/form.html
+msgid "ID ne'e iha sistema ona. ID iha sistema to'o ona númeru"
+msgstr "ID ini sudah ada di sistem. ID di sistem sudah sampai nomor"
+
+#: kazu/templates/kazu/form.html
+msgid "Kontinua ho ID ne'e:"
+msgstr "Lanjutkan dengan ID ini:"
+
+#: kazu/templates/kazu/form.html
+msgid "Kontinua ho númeru"
+msgstr "Lanjutkan dengan nomor"
+
+#: kazu/forms.py
+msgid "Numeru kazu RBR/%(n)s iha sistema ona. Kontinua ho númeru %(l)s."
+msgstr "Nomor kasus RBR/%(n)s sudah ada. Lanjutkan dengan nomor %(l)s."
+
+#: kazu/templates/kazu/form.html
+msgid "Númeru ikus iha sistema:"
+msgstr "Nomor terakhir di sistem:"
+
+#: kazu/templates/kazu/form.html
+msgid "Seidauk iha kazu ho númeru. Hahú ho númeru 1."
+msgstr "Belum ada kasus bernomor. Mulai dengan nomor 1."
+
+#: kazu/templates/kazu/form.html
+msgid "Uza númeru"
+msgstr "Pakai nomor"

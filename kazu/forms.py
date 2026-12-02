@@ -264,16 +264,17 @@ class KazuForm(forms.ModelForm):
 			return self.instance.kode
 		v = ' '.join((self.cleaned_data.get('id_kazu') or '').split())
 		if v and Kazu.objects.filter(kode__iexact=v).exclude(pk=self.instance.pk).exists():
-			from kazu.kode import sujere_id
+			from kazu.kode import sujere_id, numeru_ikus
 			sujere, n = sujere_id(v)
-			raise forms.ValidationError(_('ID Kazu "%(k)s" iha sistema ona. Ita bele uza ID ida ne\'e: "%(s)s", ka Numeru kazu %(n)s.') % {
-				'k': v, 's': sujere, 'n': n})
+			raise forms.ValidationError(_('ID Kazu "%(k)s" iha sistema ona. ID iha sistema to\'o ona númeru %(i)s — kontinua ho ID ne\'e: "%(s)s" (Numeru kazu %(n)s).') % {
+				'k': v, 'i': numeru_ikus()[0], 's': sujere, 'n': n})
 		return v or None
 
 	def clean_numeru_rbr(self):
 		n = self.cleaned_data.get('numeru_rbr')
 		if n and Kazu.objects.filter(referensia_rbr__iexact=f'RBR/{n}').exclude(pk=self.instance.pk).exists():
-			raise forms.ValidationError(_("Numeru kazu RBR/%(n)s iha sistema ona.") % {'n': n})
+			from kazu.kode import numeru_livre
+			raise forms.ValidationError(_("Numeru kazu RBR/%(n)s iha sistema ona. Kontinua ho númeru %(l)s.") % {'n': n, 'l': numeru_livre()})
 		return n
 
 	def clean(self):

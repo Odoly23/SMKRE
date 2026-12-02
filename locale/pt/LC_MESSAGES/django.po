@@ -6591,3 +6591,39 @@ msgstr ""
 "União Europeia, através do projeto “Strengthening Civil Society to Promote "
 "Good Governance in Timor-Leste”, implementado pelo consórcio Oxfam, MDI e "
 "KSI."
+
+#: kazu/forms.py
+msgid ""
+"ID Kazu \"%(k)s\" iha sistema ona. ID iha sistema to'o ona númeru %(i)s — "
+"kontinua ho ID ne'e: \"%(s)s\" (Numeru kazu %(n)s)."
+msgstr ""
+"O ID do caso \"%(k)s\" já existe. Os IDs no sistema já chegaram ao número "
+"%(i)s — continue com este ID: \"%(s)s\" (Número do caso %(n)s)."
+
+#: kazu/templates/kazu/form.html
+msgid "ID ne'e iha sistema ona. ID iha sistema to'o ona númeru"
+msgstr "Este ID já existe no sistema. Os IDs no sistema já chegaram ao número"
+
+#: kazu/templates/kazu/form.html
+msgid "Kontinua ho ID ne'e:"
+msgstr "Continue com este ID:"
+
+#: kazu/templates/kazu/form.html
+msgid "Kontinua ho númeru"
+msgstr "Continue com o número"
+
+#: kazu/forms.py
+msgid "Numeru kazu RBR/%(n)s iha sistema ona. Kontinua ho númeru %(l)s."
+msgstr "O número do caso RBR/%(n)s já existe. Continue com o número %(l)s."
+
+#: kazu/templates/kazu/form.html
+msgid "Númeru ikus iha sistema:"
+msgstr "Último número no sistema:"
+
+#: kazu/templates/kazu/form.html
+msgid "Seidauk iha kazu ho númeru. Hahú ho númeru 1."
+msgstr "Ainda não há casos com número. Comece com o número 1."
+
+#: kazu/templates/kazu/form.html
+msgid "Uza númeru"
+msgstr "Usar número"
