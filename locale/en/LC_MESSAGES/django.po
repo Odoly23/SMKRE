@@ -6597,3 +6597,11 @@ msgstr "No numbered cases yet. Start with number 1."
 #: kazu/templates/kazu/form.html
 msgid "Uza númeru"
 msgstr "Use number"
+
+#: kazu/views/kazu_v.py
+msgid ""
+"Dadus ne'e foin rai husi ema seluk iha tempu hanesan. Favor haree no koko "
+"fali."
+msgstr ""
+"This data was just saved by someone else at the same time. Please check and "
+"try again."

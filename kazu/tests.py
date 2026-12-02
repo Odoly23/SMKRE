@@ -1094,6 +1094,17 @@ class IdSujestaunTest(KazuBase):
 		self.assertEqual((j['livre'], j['sujere'], j['numeru']), (False, 'RBR/156__', 156))
 		self.assertTrue(self.client.get(reverse('kazu-id-livre'), {'id': 'RBR/999_X'}).json()['livre'])
 
+	def test_id_hanesan_iha_segundu_hanesan_la_erru_500(self):
+		# ema rua hakerek ID hanesan: validasaun pasa ba ema rua, database bloku ida → mensajen, la'ós 500
+		from unittest import mock
+		from django.db import IntegrityError
+		self.client.force_login(self.inv)
+		with mock.patch('kazu.views.kazu_v._save_kazu', side_effect=IntegrityError('duplicate key')):
+			r = self.client.post(reverse('kazu-add'), self.form_data('rai', id_kazu='RBR/321_X'))
+		self.assertEqual(r.status_code, 200)
+		self.assertContains(r, 'ema seluk')
+		self.assertFalse(Kazu.objects.filter(kode='RBR/321_X').exists())
+
 	def test_id_ikus_no_kontinua_formatu_foun(self):
 		from kazu.kode import sujere_id
 		self.create_kazu('rai', id_kazu='RbR-40-Dili-Dom Aleixo-Fatuhada-05')

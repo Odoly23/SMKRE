@@ -6695,3 +6695,11 @@ msgstr "Seidauk iha kazu ho númeru. Hahú ho númeru 1."
 #: kazu/templates/kazu/form.html
 msgid "Uza númeru"
 msgstr "Uza númeru"
+
+#: kazu/views/kazu_v.py
+msgid ""
+"Dadus ne'e foin rai husi ema seluk iha tempu hanesan. Favor haree no koko "
+"fali."
+msgstr ""
+"Dadus ne'e foin rai husi ema seluk iha tempu hanesan. Favor haree no koko "
+"fali."

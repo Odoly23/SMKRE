@@ -6627,3 +6627,11 @@ msgstr "Ainda não há casos com número. Comece com o número 1."
 #: kazu/templates/kazu/form.html
 msgid "Uza númeru"
 msgstr "Usar número"
+
+#: kazu/views/kazu_v.py
+msgid ""
+"Dadus ne'e foin rai husi ema seluk iha tempu hanesan. Favor haree no koko "
+"fali."
+msgstr ""
+"Estes dados acabaram de ser gravados por outra pessoa ao mesmo tempo. "
+"Verifique e tente novamente."

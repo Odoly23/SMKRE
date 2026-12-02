@@ -6581,3 +6581,11 @@ msgstr "Belum ada kasus bernomor. Mulai dengan nomor 1."
 #: kazu/templates/kazu/form.html
 msgid "Uza númeru"
 msgstr "Pakai nomor"
+
+#: kazu/views/kazu_v.py
+msgid ""
+"Dadus ne'e foin rai husi ema seluk iha tempu hanesan. Favor haree no koko "
+"fali."
+msgstr ""
+"Data ini baru saja disimpan orang lain pada waktu yang sama. Silakan cek dan"
+" coba lagi."

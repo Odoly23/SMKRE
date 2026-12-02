@@ -2,7 +2,7 @@ from django.contrib import messages
 from config.paginasaun import pajina
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
@@ -186,8 +186,20 @@ def _form_view(request, instance=None):
 		seg_form = SegimentuKazuForm(request.POST, instance=_segimentu(instance), prefix='seg')
 		formsets = [AfetaduFormSet(request.POST, instance=instance or Kazu(), prefix='afetadu'),
 			InsidenteFormSet(request.POST, instance=instance or Kazu(), prefix='insidente')]
-		if form.is_valid() and seg_form.is_valid() and all(fs.is_valid() for fs in formsets):
-			obj = _save_kazu(request, form, formsets, instance, seg_form)
+		valid = form.is_valid() and seg_form.is_valid() and all(fs.is_valid() for fs in formsets)
+		obj = None
+		if valid:
+			# transaksaun ida (kazu + afetadu + insidente…): falla = la rai buat ida.
+			# Ema rua hakerek ID / Numeru kazu hanesan iha segundu hanesan: database bloku ida → mensajen (la'ós erru 500)
+			try:
+				with transaction.atomic():
+					obj = _save_kazu(request, form, formsets, instance, seg_form)
+			except IntegrityError:
+				form = KazuForm(request.POST, instance=instance, munisipiu_knaar=knaar, submit=submit)
+				if form.is_valid():                         # konflitu seluk (raru)
+					form.add_error(None, _('Dadus ne\'e foin rai husi ema seluk iha tempu hanesan. Favor haree no koko fali.'))
+				obj = None
+		if obj is not None:
 			if submit:
 				try:
 					obj = submit_kazu(obj, request.user)
