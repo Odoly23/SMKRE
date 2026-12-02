@@ -6766,3 +6766,89 @@ msgid ""
 msgstr ""
 "Portal: ticked cases appear on the public portal after verification "
 "(aggregated, no names). Untick cases the community asked \"Do not publish\"."
+
+#: custom/views_master.py
+msgid ""
+"\"%(n)s\" labele hamoos tanba uza hela iha dadus seluk (kazu, utilizador ka "
+"wilayah). Edita no hasai marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"\"%(n)s\" cannot be deleted because it is used by other data (cases, users "
+"or areas). Edit it and untick \"Active\" to hide it from forms."
+
+#: custom/templates/custom/master_index.html
+msgid "%(t)s dadus · %(a)s ativu"
+msgstr "%(t)s records · %(a)s active"
+
+#: custom/templates/custom/master_lista.html
+msgid "Buka kódigu ka naran…"
+msgstr "Search code or name…"
+
+#: config/menu.py
+msgid "Dadus Master"
+msgstr "Master Data"
+
+#: custom/views_master.py
+msgid "Dadus atualiza ona: %(n)s"
+msgstr "Data updated: %(n)s"
+
+#: custom/views_master.py
+msgid "Dadus foun rai ona: %(n)s"
+msgstr "New record saved: %(n)s"
+
+#: custom/templates/custom/master_index.html
+msgid ""
+"Dadus suporta ne'ebé formuláriu sira uza (lista hili). Superadmin de'it mak "
+"bele aumenta, edita no hamoos. Dadus ne'ebé uza ona labele hamoos — hasai "
+"marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"Support data used by forms (pick lists). Only the Superadmin can add, edit "
+"and delete. Data already in use cannot be deleted — untick \"Active\" to "
+"hide it."
+
+#: main/templates/main/_pwa_install.html
+msgid "Depois"
+msgstr "Later"
+
+#: custom/templates/custom/master_lista.html
+msgid "Hamoos %(n)s? Se dadus ne'e uza ona, sistema la hamoos."
+msgstr "Delete %(n)s? If it is already in use, the system will not delete it."
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala"
+msgstr "Install"
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala SIBAR-RbR"
+msgstr "Install SIBAR-RbR"
+
+#: custom/templates/custom/master_form.html
+msgid ""
+"Kódigu tenke úniku. Orden: númeru ki'ik mosu uluk iha lista hili. Hasai "
+"marka \"Ativu\" atu subar husi formuláriu (dadus tuan la lakon)."
+msgstr ""
+"Code must be unique. Order: lower numbers appear first in lists. Untick "
+"\"Active\" to hide it from forms (old data is kept)."
+
+#: custom/templates/custom/master_lista.html
+msgid "La ativu"
+msgstr "Inactive"
+
+#: custom/templates/custom/master_lista.html
+msgid "La iha dadus."
+msgstr "No data."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"Loke lalais husi ekran HP ka komputadór, hanesan aplikasaun. La presiza buka"
+" link."
+msgstr ""
+"Open it quickly from your phone or computer screen, like an app. No need to "
+"look for the link."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"iPhone / iPad: klik butaun Share iha Safari, depois hili \"Add to Home "
+"Screen\"."
+msgstr ""
+"iPhone / iPad: tap the Share button in Safari, then choose \"Add to Home "
+"Screen\"."

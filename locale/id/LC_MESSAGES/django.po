@@ -6747,3 +6747,90 @@ msgstr ""
 "Portal: kasus yang dicentang tampil di portal publik setelah diverifikasi "
 "(agregat, tanpa nama). Hapus centang untuk kasus yang diminta komunitas "
 "\"Jangan publikasi\"."
+
+#: custom/views_master.py
+msgid ""
+"\"%(n)s\" labele hamoos tanba uza hela iha dadus seluk (kazu, utilizador ka "
+"wilayah). Edita no hasai marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"\"%(n)s\" tidak bisa dihapus karena masih dipakai data lain (kasus, user "
+"atau wilayah). Edit dan hapus centang \"Ativu\" untuk menyembunyikannya dari"
+" formulir."
+
+#: custom/templates/custom/master_index.html
+msgid "%(t)s dadus · %(a)s ativu"
+msgstr "%(t)s data · %(a)s aktif"
+
+#: custom/templates/custom/master_lista.html
+msgid "Buka kódigu ka naran…"
+msgstr "Cari kode atau nama…"
+
+#: config/menu.py
+msgid "Dadus Master"
+msgstr "Data Master"
+
+#: custom/views_master.py
+msgid "Dadus atualiza ona: %(n)s"
+msgstr "Data diperbarui: %(n)s"
+
+#: custom/views_master.py
+msgid "Dadus foun rai ona: %(n)s"
+msgstr "Data baru disimpan: %(n)s"
+
+#: custom/templates/custom/master_index.html
+msgid ""
+"Dadus suporta ne'ebé formuláriu sira uza (lista hili). Superadmin de'it mak "
+"bele aumenta, edita no hamoos. Dadus ne'ebé uza ona labele hamoos — hasai "
+"marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"Data pendukung yang dipakai formulir (daftar pilihan). Hanya Superadmin yang"
+" bisa menambah, mengedit dan menghapus. Data yang sudah dipakai tidak bisa "
+"dihapus — hapus centang \"Ativu\" untuk menyembunyikannya."
+
+#: main/templates/main/_pwa_install.html
+msgid "Depois"
+msgstr "Nanti"
+
+#: custom/templates/custom/master_lista.html
+msgid "Hamoos %(n)s? Se dadus ne'e uza ona, sistema la hamoos."
+msgstr "Hapus %(n)s? Kalau sudah dipakai, sistem tidak menghapusnya."
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala"
+msgstr "Instal"
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala SIBAR-RbR"
+msgstr "Instal SIBAR-RbR"
+
+#: custom/templates/custom/master_form.html
+msgid ""
+"Kódigu tenke úniku. Orden: númeru ki'ik mosu uluk iha lista hili. Hasai "
+"marka \"Ativu\" atu subar husi formuláriu (dadus tuan la lakon)."
+msgstr ""
+"Kode harus unik. Urutan: angka kecil tampil lebih dulu di daftar. Hapus "
+"centang \"Ativu\" untuk menyembunyikan dari formulir (data lama tetap ada)."
+
+#: custom/templates/custom/master_lista.html
+msgid "La ativu"
+msgstr "Tidak aktif"
+
+#: custom/templates/custom/master_lista.html
+msgid "La iha dadus."
+msgstr "Tidak ada data."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"Loke lalais husi ekran HP ka komputadór, hanesan aplikasaun. La presiza buka"
+" link."
+msgstr ""
+"Buka cepat dari layar HP atau komputer, seperti aplikasi. Tidak perlu "
+"mencari link."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"iPhone / iPad: klik butaun Share iha Safari, depois hili \"Add to Home "
+"Screen\"."
+msgstr ""
+"iPhone / iPad: ketuk tombol Share di Safari, lalu pilih \"Add to Home "
+"Screen\"."

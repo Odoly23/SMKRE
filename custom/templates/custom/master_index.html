@@ -1,0 +1,24 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+{% block content %}
+	{% include 'main/page_header.html' %}
+	<div class="page-head"><h2 class="mb-2"><i class="fa fa-sliders"></i> {{ legend }}</h2></div>
+	<div class="alert alert-info small"><i class="fa fa-info-circle"></i>
+		{% trans "Dadus suporta ne'ebé formuláriu sira uza (lista hili). Superadmin de'it mak bele aumenta, edita no hamoos. Dadus ne'ebé uza ona labele hamoos — hasai marka \"Ativu\" atu subar husi formuláriu." %}
+	</div>
+	{% for g, items in grupu.items %}
+	<h3 class="h-line mt-3 mb-2">{{ g }}</h3>
+	<div class="row">
+		{% for m in items %}
+		<div class="col-sm-6 col-lg-4 mb-3">
+			<a href="{% url 'master-tipu' m.tipu %}" class="card dash-card h-100 text-reset text-decoration-none">
+				<div class="card-body d-flex align-items-center">
+					<i class="fa {{ m.ikon }} fa-2x text-rbr mr-3" aria-hidden="true"></i>
+					<div><b>{{ m.label }}</b><br><small class="text-muted">{% blocktrans with t=m.total a=m.ativu %}{{ t }} dadus · {{ a }} ativu{% endblocktrans %}</small></div>
+				</div>
+			</a>
+		</div>
+		{% endfor %}
+	</div>
+	{% endfor %}
+{% endblock %}

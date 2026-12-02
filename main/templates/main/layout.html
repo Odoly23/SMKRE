@@ -61,5 +61,6 @@
 	<script src="{% static 'main/js/main.js' %}"></script>
 	{% if user.is_authenticated %}<script src="{% static 'main/notif/notif_kazu.js' %}" data-total="/api/notif/Notifikasaun/total/" data-ikus="/api/notif/Notifikasaun/ikus/" data-open="{% url 'notification-list' %}" id="notif-script"></script>{% endif %}
 	{% block scripts %}{% endblock %}
+{% if user.is_authenticated %}{% include 'main/_pwa_install.html' %}{% endif %}
 </body>
 </html>

@@ -448,3 +448,14 @@ body.smkre-map-full-body { overflow: hidden; }
 .backup-restore summary { list-style: none; cursor: pointer; }
 .backup-restore summary::-webkit-details-marker { display: none; }
 .backup-restore[open] form { min-width: 260px; }
+
+/* ── Popup instala PWA (hafoin login) ── */
+.pwa-install { position: fixed; left: 50%; bottom: 16px; z-index: 1080; width: calc(100% - 32px); max-width: 520px;
+	transform: translate(-50%, 140%); transition: transform .25s ease; background: #fff; border-radius: 12px;
+	box-shadow: 0 8px 28px rgba(0,0,0,.22); border-top: 4px solid #0E8A68; padding: 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pwa-install.pwa-hatudu { transform: translate(-50%, 0); }
+.pwa-install .pwa-ikon { border-radius: 10px; flex: 0 0 auto; }
+.pwa-install .pwa-testu { flex: 1 1 220px; font-size: .9rem; }
+.pwa-install .pwa-butaun { display: flex; gap: 8px; margin-left: auto; }
+body.has-bnav .pwa-install { bottom: 76px; }       /* la taka menu okos HP */
+@media (prefers-reduced-motion: reduce) { .pwa-install { transition: none; } }

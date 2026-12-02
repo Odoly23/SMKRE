@@ -6798,3 +6798,91 @@ msgstr ""
 "Portal: os casos marcados aparecem no portal público depois de verificados "
 "(agregado, sem nomes). Desmarque os casos que a comunidade pediu \"Não "
 "publicar\"."
+
+#: custom/views_master.py
+msgid ""
+"\"%(n)s\" labele hamoos tanba uza hela iha dadus seluk (kazu, utilizador ka "
+"wilayah). Edita no hasai marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"\"%(n)s\" não pode ser eliminado porque está a ser usado noutros dados "
+"(casos, utilizadores ou divisões). Edite e desmarque \"Ativo\" para o "
+"esconder dos formulários."
+
+#: custom/templates/custom/master_index.html
+msgid "%(t)s dadus · %(a)s ativu"
+msgstr "%(t)s registos · %(a)s ativos"
+
+#: custom/templates/custom/master_lista.html
+msgid "Buka kódigu ka naran…"
+msgstr "Procurar código ou nome…"
+
+#: config/menu.py
+msgid "Dadus Master"
+msgstr "Dados Mestre"
+
+#: custom/views_master.py
+msgid "Dadus atualiza ona: %(n)s"
+msgstr "Dados atualizados: %(n)s"
+
+#: custom/views_master.py
+msgid "Dadus foun rai ona: %(n)s"
+msgstr "Novo registo guardado: %(n)s"
+
+#: custom/templates/custom/master_index.html
+msgid ""
+"Dadus suporta ne'ebé formuláriu sira uza (lista hili). Superadmin de'it mak "
+"bele aumenta, edita no hamoos. Dadus ne'ebé uza ona labele hamoos — hasai "
+"marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"Dados de apoio usados nos formulários (listas de escolha). Só o Superadmin "
+"pode adicionar, editar e eliminar. Dados já usados não podem ser eliminados "
+"— desmarque \"Ativo\" para os esconder."
+
+#: main/templates/main/_pwa_install.html
+msgid "Depois"
+msgstr "Depois"
+
+#: custom/templates/custom/master_lista.html
+msgid "Hamoos %(n)s? Se dadus ne'e uza ona, sistema la hamoos."
+msgstr "Eliminar %(n)s? Se já estiver a ser usado, o sistema não elimina."
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala"
+msgstr "Instalar"
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala SIBAR-RbR"
+msgstr "Instalar SIBAR-RbR"
+
+#: custom/templates/custom/master_form.html
+msgid ""
+"Kódigu tenke úniku. Orden: númeru ki'ik mosu uluk iha lista hili. Hasai "
+"marka \"Ativu\" atu subar husi formuláriu (dadus tuan la lakon)."
+msgstr ""
+"O código deve ser único. Ordem: números menores aparecem primeiro nas "
+"listas. Desmarque \"Ativo\" para esconder dos formulários (os dados antigos "
+"mantêm-se)."
+
+#: custom/templates/custom/master_lista.html
+msgid "La ativu"
+msgstr "Inativo"
+
+#: custom/templates/custom/master_lista.html
+msgid "La iha dadus."
+msgstr "Sem dados."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"Loke lalais husi ekran HP ka komputadór, hanesan aplikasaun. La presiza buka"
+" link."
+msgstr ""
+"Abra rapidamente a partir do ecrã do telemóvel ou computador, como uma "
+"aplicação. Sem procurar o link."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"iPhone / iPad: klik butaun Share iha Safari, depois hili \"Add to Home "
+"Screen\"."
+msgstr ""
+"iPhone / iPad: toque no botão Partilhar no Safari e escolha \"Adicionar ao "
+"ecrã principal\"."

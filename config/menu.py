@@ -41,6 +41,7 @@ MENU = [
 		('live-ekran', 'report-live-ekran', 'fa-link', _('Ekran Live'), rbac.ROLE_USER_MANAGE),
 		('konta-bloku', 'user-bloku', 'fa-lock', _('Konta Bloku'), rbac.ROLE_LOKE_LOGIN),
 		('backup', 'backup-lista', 'fa-database', _('Backup Database'), rbac.ROLE_BACKUP),
+		('master', 'master-lista', 'fa-sliders', _('Dadus Master'), rbac.ROLE_MASTER),
 		('lixeira', 'lixeira', 'fa-trash', _('Lixeira'), rbac.ROLE_HAMOOS),
 	]),
 ]

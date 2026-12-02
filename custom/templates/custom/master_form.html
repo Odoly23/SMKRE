@@ -1,0 +1,17 @@
+{% extends "main/layout.html" %}
+{% load i18n crispy_forms_tags %}
+{% block content %}
+	{% include 'main/page_header.html' %}
+	<div class="card card-rbr mb-3" style="max-width:760px">
+		<div class="card-header card-header-rbr">{{ legend|upper }}</div>
+		<div class="card-body">
+			<form method="post" novalidate>
+				{% csrf_token %}
+				{{ form|crispy }}
+				<small class="d-block text-muted mb-3"><i class="fa fa-info-circle"></i> {% trans "Kódigu tenke úniku. Orden: númeru ki'ik mosu uluk iha lista hili. Hasai marka \"Ativu\" atu subar husi formuláriu (dadus tuan la lakon)." %}</small>
+				<a href="{% url 'master-tipu' tipu %}" class="btn btn-outline-secondary"><i class="fa fa-times"></i> {% trans "Kansela" %}</a>
+				<button type="submit" class="btn btn-rbr"><i class="fa fa-save"></i> {% trans "Rai" %}</button>
+			</form>
+		</div>
+	</div>
+{% endblock %}

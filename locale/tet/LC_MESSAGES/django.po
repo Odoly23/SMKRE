@@ -6859,3 +6859,89 @@ msgid ""
 msgstr ""
 "Portal: kazu ne'ebé marka mosu iha portal públiku hafoin verifika (agregadu,"
 " la iha naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+
+#: custom/views_master.py
+msgid ""
+"\"%(n)s\" labele hamoos tanba uza hela iha dadus seluk (kazu, utilizador ka "
+"wilayah). Edita no hasai marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"\"%(n)s\" labele hamoos tanba uza hela iha dadus seluk (kazu, utilizador ka "
+"wilayah). Edita no hasai marka \"Ativu\" atu subar husi formuláriu."
+
+#: custom/templates/custom/master_index.html
+msgid "%(t)s dadus · %(a)s ativu"
+msgstr "%(t)s dadus · %(a)s ativu"
+
+#: custom/templates/custom/master_lista.html
+msgid "Buka kódigu ka naran…"
+msgstr "Buka kódigu ka naran…"
+
+#: config/menu.py
+msgid "Dadus Master"
+msgstr "Dadus Master"
+
+#: custom/views_master.py
+msgid "Dadus atualiza ona: %(n)s"
+msgstr "Dadus atualiza ona: %(n)s"
+
+#: custom/views_master.py
+msgid "Dadus foun rai ona: %(n)s"
+msgstr "Dadus foun rai ona: %(n)s"
+
+#: custom/templates/custom/master_index.html
+msgid ""
+"Dadus suporta ne'ebé formuláriu sira uza (lista hili). Superadmin de'it mak "
+"bele aumenta, edita no hamoos. Dadus ne'ebé uza ona labele hamoos — hasai "
+"marka \"Ativu\" atu subar husi formuláriu."
+msgstr ""
+"Dadus suporta ne'ebé formuláriu sira uza (lista hili). Superadmin de'it mak "
+"bele aumenta, edita no hamoos. Dadus ne'ebé uza ona labele hamoos — hasai "
+"marka \"Ativu\" atu subar husi formuláriu."
+
+#: main/templates/main/_pwa_install.html
+msgid "Depois"
+msgstr "Depois"
+
+#: custom/templates/custom/master_lista.html
+msgid "Hamoos %(n)s? Se dadus ne'e uza ona, sistema la hamoos."
+msgstr "Hamoos %(n)s? Se dadus ne'e uza ona, sistema la hamoos."
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala"
+msgstr "Instala"
+
+#: main/templates/main/_pwa_install.html
+msgid "Instala SIBAR-RbR"
+msgstr "Instala SIBAR-RbR"
+
+#: custom/templates/custom/master_form.html
+msgid ""
+"Kódigu tenke úniku. Orden: númeru ki'ik mosu uluk iha lista hili. Hasai "
+"marka \"Ativu\" atu subar husi formuláriu (dadus tuan la lakon)."
+msgstr ""
+"Kódigu tenke úniku. Orden: númeru ki'ik mosu uluk iha lista hili. Hasai "
+"marka \"Ativu\" atu subar husi formuláriu (dadus tuan la lakon)."
+
+#: custom/templates/custom/master_lista.html
+msgid "La ativu"
+msgstr "La ativu"
+
+#: custom/templates/custom/master_lista.html
+msgid "La iha dadus."
+msgstr "La iha dadus."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"Loke lalais husi ekran HP ka komputadór, hanesan aplikasaun. La presiza buka"
+" link."
+msgstr ""
+"Loke lalais husi ekran HP ka komputadór, hanesan aplikasaun. La presiza buka"
+" link."
+
+#: main/templates/main/_pwa_install.html
+msgid ""
+"iPhone / iPad: klik butaun Share iha Safari, depois hili \"Add to Home "
+"Screen\"."
+msgstr ""
+"iPhone / iPad: klik butaun Share iha Safari, depois hili \"Add to Home "
+"Screen\"."

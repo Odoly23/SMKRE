@@ -1,0 +1,53 @@
+{% extends "main/layout.html" %}
+{% load i18n smkre_tags %}
+{% block content %}
+	{% include 'main/page_header.html' %}
+	<div class="page-head d-flex justify-content-between align-items-center flex-wrap">
+		<h2 class="mb-2"><i class="fa {{ ikon }}"></i> {{ label }}</h2>
+		<div class="mb-2">
+			<a href="{% url 'master-lista' %}" class="btn btn-outline-rbr"><i class="fa fa-arrow-left"></i> {% trans "Dadus Master" %}</a>
+			<a href="{% url 'master-aumenta' tipu %}" class="btn btn-rbr"><i class="fa fa-plus-circle"></i> {% trans "Aumenta" %}</a>
+		</div>
+	</div>
+	<form method="get" class="card dash-card mb-3"><div class="card-body form-row">
+		<div class="col-md-6 mb-2"><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans "Buka kódigu ka naran…" %}" aria-label="{% trans "Buka" %}"></div>
+		<div class="col-md-3 mb-2"><select name="status" class="form-control" aria-label="{% trans "Status" %}">
+			<option value="">{% trans "Status: Hotu" %}</option>
+			<option value="1" {% if status == '1' %}selected{% endif %}>{% trans "Ativu" %}</option>
+			<option value="0" {% if status == '0' %}selected{% endif %}>{% trans "La ativu" %}</option>
+		</select></div>
+		<div class="col-md-3 mb-2"><button type="submit" class="btn btn-rbr btn-block"><i class="fa fa-filter"></i> {% trans "Filtra" %}</button></div>
+	</div></form>
+	<div class="card dash-card"><div class="card-body"><div class="table-responsive">
+		<table class="table table-sm table-bordered tbl-dash mb-0">
+			<thead><tr><th>#</th><th>{% trans "Kódigu" %}</th><th>{% trans "Naran" %}</th>{% if parente %}<th>{{ parente_label }}</th>{% endif %}<th>{% trans "Orden" %}</th><th>{% trans "Status" %}</th><th>{% trans "Aksaun" %}</th></tr></thead>
+			<tbody>
+			{% for o in objects %}
+			<tr>
+				<td>{{ objects.start_index|add:forloop.counter0 }}</td>
+				<td class="text-left"><small>{{ o.code }}</small></td>
+				<td class="text-left"><b>{{ o.name }}</b></td>
+				{% if parente %}<td class="text-left">{% if parente == 'munisipiu' %}{{ o.munisipiu }}{% elif parente == 'postu' %}{{ o.postu }}{% else %}{{ o.suku }}{% endif %}</td>{% endif %}
+				<td>{{ o.order }}</td>
+				<td>{% if o.is_active %}<span class="badge badge-success">{% trans "Ativu" %}</span>{% else %}<span class="badge badge-secondary">{% trans "La ativu" %}</span>{% endif %}</td>
+				<td class="text-nowrap">
+					<a href="{% url 'master-edita' tipu o.pk %}" class="btn btn-sm btn-outline-rbr"><i class="fa fa-pencil"></i> {% trans "Edita" %}</a>
+					<form method="post" action="{% url 'master-hamoos' tipu o.pk %}" class="d-inline js-confirm" data-confirm="{% blocktrans with n=o.name %}Hamoos {{ n }}? Se dadus ne'e uza ona, sistema la hamoos.{% endblocktrans %}">
+						{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-danger" aria-label="{% trans "Hamoos" %}"><i class="fa fa-trash"></i></button>
+					</form>
+				</td>
+			</tr>
+			{% empty %}<tr><td colspan="7" class="text-muted">{% trans "La iha dadus." %}</td></tr>{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% if objects.has_other_pages %}<div class="d-flex justify-content-between align-items-center mt-2 small">
+		<span>{% blocktrans with a=objects.start_index b=objects.end_index t=objects.paginator.count %}Hatudu {{ a }}–{{ b }} husi {{ t }}{% endblocktrans %}</span>
+		<div class="btn-group btn-group-sm">
+			{% if objects.has_previous %}<a class="btn btn-outline-rbr" href="{% url_pajina objects.previous_page_number %}">‹</a>{% endif %}
+			<span class="btn btn-rbr disabled">{{ objects.number }} / {{ objects.paginator.num_pages }}</span>
+			{% if objects.has_next %}<a class="btn btn-outline-rbr" href="{% url_pajina objects.next_page_number %}">›</a>{% endif %}
+		</div>
+	</div>{% endif %}
+	</div></div>
+{% endblock %}

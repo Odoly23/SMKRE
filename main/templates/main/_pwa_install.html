@@ -1,0 +1,14 @@
+{% load i18n static %}{# Popup instala app (PWA) — utilizador login ona de'it #}
+<div id="pwa-install" class="pwa-install" role="dialog" aria-live="polite" aria-labelledby="pwa-titulu" hidden>
+	<img src="{% static 'main/images/icon-192.png' %}" alt="" width="48" height="48" class="pwa-ikon">
+	<div class="pwa-testu">
+		<b id="pwa-titulu">{% trans "Instala SIBAR-RbR" %}</b>
+		<p class="mb-0">{% trans "Loke lalais husi ekran HP ka komputadór, hanesan aplikasaun. La presiza buka link." %}</p>
+		<p class="mb-0 pwa-ios" data-pwa="ios" hidden><i class="fa fa-share-square-o"></i> {% trans "iPhone / iPad: klik butaun Share iha Safari, depois hili \"Add to Home Screen\"." %}</p>
+	</div>
+	<div class="pwa-butaun">
+		<button type="button" class="btn btn-rbr btn-sm" data-pwa="instala" hidden><i class="fa fa-download"></i> {% trans "Instala" %}</button>
+		<button type="button" class="btn btn-outline-secondary btn-sm" data-pwa="depois">{% trans "Depois" %}</button>
+	</div>
+</div>
+<script src="{% static 'main/js/pwa_install.js' %}" defer></script>

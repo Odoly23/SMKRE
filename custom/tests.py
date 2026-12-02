@@ -116,3 +116,66 @@ class ImportDM31Test(TestCase):
 		self.assertEqual(Suku.objects.filter(is_active=True).count(), 472)   # 471 + demo
 		demo.refresh_from_db()
 		self.assertTrue(demo.is_active)
+
+
+class MasterDadusTest(TestCase):
+	# Dadus Master: Superadmin de'it (aumenta / edita / hamoos); papél seluk 403
+	def setUp(self):
+		from config.testing import setup_master, make_user
+		from config.rbac import SUPERADMIN, ADMIN, SEKRETARIADU, INVESTIGADOR, ANALISTA, OFISIAL_LEGAL
+		setup_master()
+		self.sa = make_user(SUPERADMIN, email='sa@teste.tl')
+		self.seluk = [make_user(r, email=f'{r}@teste.tl') for r in (ADMIN, SEKRETARIADU, INVESTIGADOR, ANALISTA, OFISIAL_LEGAL)]
+
+	def test_papel_seluk_labele(self):
+		from django.urls import reverse
+		from custom.models import TipuKonflitu
+		t = TipuKonflitu.objects.first()
+		for u in self.seluk:
+			self.client.force_login(u)
+			for url in (reverse('master-lista'), reverse('master-tipu', args=['tipu-kazu']), reverse('master-aumenta', args=['tipu-kazu']),
+					reverse('master-edita', args=['tipu-kazu', t.pk])):
+				self.assertEqual(self.client.get(url).status_code, 403, url)
+			self.assertEqual(self.client.post(reverse('master-hamoos', args=['tipu-kazu', t.pk])).status_code, 403)
+		self.assertTrue(TipuKonflitu.objects.filter(pk=t.pk).exists())
+
+	def test_superadmin_aumenta_edita_hamoos(self):
+		from django.urls import reverse
+		from custom.models import TipuRai
+		self.client.force_login(self.sa)
+		self.assertEqual(self.client.get(reverse('master-lista')).status_code, 200)
+		self.client.post(reverse('master-aumenta', args=['tipu-rai']), {'code': 'RAI-TESTE', 'name': 'Rai teste', 'order': 9, 'is_active': 'on'})
+		t = TipuRai.objects.get(code='RAI-TESTE')
+		self.client.post(reverse('master-edita', args=['tipu-rai', t.pk]), {'code': 'RAI-TESTE', 'name': 'Rai teste 2', 'order': 9})
+		t.refresh_from_db()
+		self.assertEqual((t.name, t.is_active), ('Rai teste 2', False))
+		self.assertContains(self.client.get(reverse('master-tipu', args=['tipu-rai']) + '?q=teste'), 'Rai teste 2')
+		self.client.post(reverse('master-hamoos', args=['tipu-rai', t.pk]))
+		self.assertFalse(TipuRai.objects.filter(pk=t.pk).exists())
+
+	def test_hamoos_dadus_uza_ona_bloku(self):
+		from django.urls import reverse
+		from custom.models import Munisipiu
+		m = Munisipiu.objects.get(code='LIQ')                          # iha postu + utilizador → PROTECT
+		self.client.force_login(self.sa)
+		r = self.client.post(reverse('master-hamoos', args=['munisipiu', m.pk]), follow=True)
+		self.assertTrue(Munisipiu.objects.filter(pk=m.pk).exists())
+		self.assertContains(r, 'Ativu')
+
+	def test_tipu_la_iha_404(self):
+		from django.urls import reverse
+		self.client.force_login(self.sa)
+		self.assertEqual(self.client.get(reverse('master-tipu', args=['user'])).status_code, 404)
+
+
+class PwaPopupTest(TestCase):
+	# popup instala app: hafoin login de'it (la iha portal / login)
+	def test_popup_hafoin_login(self):
+		from django.urls import reverse
+		from config.testing import setup_master, make_user
+		from config.rbac import INVESTIGADOR
+		setup_master()
+		self.assertNotContains(self.client.get(reverse('login')), 'pwa-install')
+		self.assertNotContains(self.client.get(reverse('portal')), 'pwa-install')
+		self.client.force_login(make_user(INVESTIGADOR))
+		self.assertContains(self.client.get(reverse('home')), 'id="pwa-install"')
