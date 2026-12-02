@@ -98,11 +98,11 @@ def sync_kazu(user, data):
 		raise ValidationError(_('Data kria kazu la iha.'))
 	if timezone.is_naive(kria_iha):
 		kria_iha = timezone.make_aware(kria_iha)
-	instance = Kazu.objects.select_for_update().filter(pk=kazu_id).first()
+	instance = Kazu.todos.select_for_update().filter(pk=kazu_id).first()
 	if instance:
 		if user.id not in (instance.created_by_id, instance.followup_ba_id):
 			raise PermissionDenied
-		if instance.status not in STATUS_EDITABLE:
+		if instance.iha_lixeira or instance.status not in STATUS_EDITABLE:   # Lixeira: HP la kria fali
 			return instance, False                 # sinkron ona (koko fali) → la muda buat ida
 	# Follow-up: kazu tuan ne'ebé Admin haruka fali (la presiza períodu autorizasaun offline husi data kria)
 	if not (instance and instance.status == FOLLOWUP and instance.followup_ba_id == user.id):

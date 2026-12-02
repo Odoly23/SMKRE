@@ -4,6 +4,7 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from kazu.models import Kazu
+from config.softdelete import SoftDeleteModel
 
 
 def vault_path(instance, filename):
@@ -14,7 +15,7 @@ def vault_path(instance, filename):
 
 
 # ══════════════ DOKUMENTU LEGÁL (Document Vault) ══════════════
-class DokumentuLegal(models.Model):
+class DokumentuLegal(SoftDeleteModel):
 	KARTA, DEKLARASAUN, SERTIFIKADU, DESIZAUN, KONTRATU, LEI, SELUK = \
 		'KARTA', 'DEKLARASAUN', 'SERTIFIKADU', 'DESIZAUN', 'KONTRATU', 'LEI', 'SELUK'
 	KATEGORIA_CHOICES = [
@@ -147,7 +148,7 @@ class SurveiSequence(models.Model):
 		unique_together = ('munisipiu', 'tinan')
 
 
-class SurveiLegal(models.Model):
+class SurveiLegal(SoftDeleteModel):
 	RASCUNHO, HARUKA, VERIFIKADU, REJEITADU = 'RASCUNHO', 'HARUKA', 'VERIFIKADU', 'REJEITADU'
 	STATUS_CHOICES = [(RASCUNHO, _('Rascunho')), (HARUKA, _('Hein Verifikasaun')), (VERIFIKADU, _('Verifikadu')), (REJEITADU, _('Rejeitadu'))]
 	STATUS_EDITABLE = (RASCUNHO, REJEITADU)

@@ -25,7 +25,7 @@ def atribui_kode_hp(kazu, kria_iha):
 	if kazu.kode_hp:
 		return kazu.kode_hp
 	kode, n = kode_hp_baze(kazu.id, kria_iha), 6
-	while Kazu.objects.filter(kode_hp=kode).exclude(pk=kazu.pk).exists() and n < 32:
+	while Kazu.todos.filter(kode_hp=kode).exclude(pk=kazu.pk).exists() and n < 32:
 		n += 2
 		kode = f'{kode[:10]}{kazu.id.hex[:n].upper()}'
 	kazu.kode_hp = kode

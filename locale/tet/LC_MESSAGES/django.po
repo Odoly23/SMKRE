@@ -6703,3 +6703,143 @@ msgid ""
 msgstr ""
 "Dadus ne'e foin rai husi ema seluk iha tempu hanesan. Favor haree no koko "
 "fali."
+
+#: users/templates/users/bloku.html
+msgid "Bloku agora"
+msgstr "Bloku agora"
+
+#: main/templates/main/lixeira.html
+msgid "Dadus"
+msgstr "Dadus"
+
+#: main/templates/main/lixeira.html
+msgid ""
+"Dadus iha Lixeira la mosu ba utilizador seluk (lista, relatóriu, portal, app"
+" offline). Superadmin de'it mak haree. Restore: dadus fila fali hanesan "
+"uluk. Hamoos permanente: dadus no file sira lakon no labele fila fali."
+msgstr ""
+"Dadus iha Lixeira la mosu ba utilizador seluk (lista, relatóriu, portal, app"
+" offline). Superadmin de'it mak haree. Restore: dadus fila fali hanesan "
+"uluk. Hamoos permanente: dadus no file sira lakon no labele fila fali."
+
+#: main/hamoos.py
+msgid "Dokumentu legál"
+msgstr "Dokumentu legál"
+
+#: users/templates/users/bloku.html
+msgid "Email la iha sistema"
+msgstr "Email la iha sistema"
+
+#: publiku/templates/publiku/publikasaun_list.html
+msgid "Hamoos %(n)s? Dadus sei muda ba Lixeira (Superadmin bele restore)."
+msgstr "Hamoos %(n)s? Dadus sei muda ba Lixeira (Superadmin bele restore)."
+
+#: main/templates/main/_hamoos.html
+msgid ""
+"Hamoos %(n)s? Dadus sei muda ba Lixeira: la mosu ona ba utilizador seluk. "
+"Superadmin bele restore ka hamoos permanente iha Lixeira."
+msgstr ""
+"Hamoos %(n)s? Dadus sei muda ba Lixeira: la mosu ona ba utilizador seluk. "
+"Superadmin bele restore ka hamoos permanente iha Lixeira."
+
+#: main/templates/main/lixeira.html
+msgid "Hamoos husi"
+msgstr "Hamoos husi"
+
+#: main/templates/main/lixeira.html
+msgid "Hamoos iha"
+msgstr "Hamoos iha"
+
+#: main/templates/main/_lixeira_lina.html
+msgid "Hamoos permanente"
+msgstr "Hamoos permanente"
+
+#: main/views_hamoos.py
+msgid "Hamoos permanente: %(n)s"
+msgstr "Hamoos permanente: %(n)s"
+
+#: users/templates/users/detail.html
+msgid ""
+"Hamoos utilizador %(n)s? Konta sei la ativu (labele login) no muda ba "
+"Lixeira. Superadmin bele restore ka hamoos permanente iha Lixeira."
+msgstr ""
+"Hamoos utilizador %(n)s? Konta sei la ativu (labele login) no muda ba "
+"Lixeira. Superadmin bele restore ka hamoos permanente iha Lixeira."
+
+#: users/views/bloku_v.py
+msgid "Konta %(u)s loke ona. Nia bele koko login fali agora."
+msgstr "Konta %(u)s loke ona. Nia bele koko login fali agora."
+
+#: users/views/bloku_v.py
+msgid "Konta Bloku"
+msgstr "Konta Bloku"
+
+#: users/templates/users/bloku.html
+msgid "La iha konta bloku."
+msgstr "La iha konta bloku."
+
+#: config/menu.py
+msgid "Lixeira"
+msgstr "Lixeira"
+
+#: main/templates/main/lixeira.html
+msgid "Lixeira mamuk."
+msgstr "Lixeira mamuk."
+
+#: users/templates/users/bloku.html
+msgid "Loke"
+msgstr "Loke"
+
+#: users/templates/users/bloku.html
+msgid "Loke automátiku"
+msgstr "Loke automátiku"
+
+#: users/templates/users/bloku.html
+msgid "Loke konta %(u)s? Konfirma uluk katak ne'e staf rasik."
+msgstr "Loke konta %(u)s? Konfirma uluk katak ne'e staf rasik."
+
+#: main/views_hamoos.py
+msgid ""
+"Muda ba Lixeira: %(n)s. La mosu ona ba utilizador seluk; Superadmin bele "
+"restore iha Lixeira."
+msgstr ""
+"Muda ba Lixeira: %(n)s. La mosu ona ba utilizador seluk; Superadmin bele "
+"restore iha Lixeira."
+
+#: users/templates/users/bloku.html
+msgid "Password sala"
+msgstr "Password sala"
+
+#: users/templates/users/bloku.html
+msgid "Password sala (seidauk bloku)"
+msgstr "Password sala (seidauk bloku)"
+
+#: users/templates/users/bloku.html
+msgid "Reset"
+msgstr "Reset"
+
+#: main/templates/main/_lixeira_lina.html
+msgid "Restore %(n)s? Dadus sei mosu fali ba utilizador sira."
+msgstr "Restore %(n)s? Dadus sei mosu fali ba utilizador sira."
+
+#: main/views_hamoos.py
+msgid "Restore ona: %(n)s. Dadus mosu fali ba utilizador sira."
+msgstr "Restore ona: %(n)s. Dadus mosu fali ba utilizador sira."
+
+#: users/templates/users/bloku.html
+msgid ""
+"Sistema bloku konta automátiku bainhira password sala %(limite)s dala. Bloku"
+" remata rasik hafoin minutu %(minutu)s. Bainhira staf konfirma katak ne'e "
+"nia duni (ex. haluha password), klik \"Loke\" atu nia bele koko fali kedas."
+msgstr ""
+"Sistema bloku konta automátiku bainhira password sala %(limite)s dala. Bloku"
+" remata rasik hafoin minutu %(minutu)s. Bainhira staf konfirma katak ne'e "
+"nia duni (ex. haluha password), klik \"Loke\" atu nia bele koko fali kedas."
+
+#: main/templates/main/_hamoos.html
+msgid "Superadmin: hamoos → Lixeira (bele restore)."
+msgstr "Superadmin: hamoos → Lixeira (bele restore)."
+
+#: users/templates/users/bloku.html
+msgid "Tentativa ikus"
+msgstr "Tentativa ikus"

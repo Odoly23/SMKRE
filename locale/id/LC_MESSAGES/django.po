@@ -6589,3 +6589,144 @@ msgid ""
 msgstr ""
 "Data ini baru saja disimpan orang lain pada waktu yang sama. Silakan cek dan"
 " coba lagi."
+
+#: users/templates/users/bloku.html
+msgid "Bloku agora"
+msgstr "Terblokir sekarang"
+
+#: main/templates/main/lixeira.html
+msgid "Dadus"
+msgstr "Data"
+
+#: main/templates/main/lixeira.html
+msgid ""
+"Dadus iha Lixeira la mosu ba utilizador seluk (lista, relatóriu, portal, app"
+" offline). Superadmin de'it mak haree. Restore: dadus fila fali hanesan "
+"uluk. Hamoos permanente: dadus no file sira lakon no labele fila fali."
+msgstr ""
+"Data di Lixeira tidak muncul bagi user lain (daftar, laporan, portal, app "
+"offline). Hanya Superadmin yang melihat. Restore: data kembali seperti "
+"semula. Hapus permanen: data dan file hilang dan tidak bisa dikembalikan."
+
+#: main/hamoos.py
+msgid "Dokumentu legál"
+msgstr "Dokumen legal"
+
+#: users/templates/users/bloku.html
+msgid "Email la iha sistema"
+msgstr "Email tidak ada di sistem"
+
+#: publiku/templates/publiku/publikasaun_list.html
+msgid "Hamoos %(n)s? Dadus sei muda ba Lixeira (Superadmin bele restore)."
+msgstr "Hapus %(n)s? Data pindah ke Lixeira (Superadmin bisa restore)."
+
+#: main/templates/main/_hamoos.html
+msgid ""
+"Hamoos %(n)s? Dadus sei muda ba Lixeira: la mosu ona ba utilizador seluk. "
+"Superadmin bele restore ka hamoos permanente iha Lixeira."
+msgstr ""
+"Hapus %(n)s? Data pindah ke Lixeira: tidak tampil lagi bagi user lain. "
+"Superadmin bisa restore atau hapus permanen di Lixeira."
+
+#: main/templates/main/lixeira.html
+msgid "Hamoos husi"
+msgstr "Dihapus oleh"
+
+#: main/templates/main/lixeira.html
+msgid "Hamoos iha"
+msgstr "Dihapus pada"
+
+#: main/templates/main/_lixeira_lina.html
+msgid "Hamoos permanente"
+msgstr "Hapus permanen"
+
+#: main/views_hamoos.py
+msgid "Hamoos permanente: %(n)s"
+msgstr "Dihapus permanen: %(n)s"
+
+#: users/templates/users/detail.html
+msgid ""
+"Hamoos utilizador %(n)s? Konta sei la ativu (labele login) no muda ba "
+"Lixeira. Superadmin bele restore ka hamoos permanente iha Lixeira."
+msgstr ""
+"Hapus user %(n)s? Akun jadi nonaktif (tidak bisa login) dan pindah ke "
+"Lixeira. Superadmin bisa restore atau hapus permanen di Lixeira."
+
+#: users/views/bloku_v.py
+msgid "Konta %(u)s loke ona. Nia bele koko login fali agora."
+msgstr "Akun %(u)s sudah dibuka. Dia bisa coba login lagi sekarang."
+
+#: users/views/bloku_v.py
+msgid "Konta Bloku"
+msgstr "Akun Terblokir"
+
+#: users/templates/users/bloku.html
+msgid "La iha konta bloku."
+msgstr "Tidak ada akun terblokir."
+
+#: config/menu.py
+msgid "Lixeira"
+msgstr "Lixeira (Tempat Sampah)"
+
+#: main/templates/main/lixeira.html
+msgid "Lixeira mamuk."
+msgstr "Lixeira kosong."
+
+#: users/templates/users/bloku.html
+msgid "Loke"
+msgstr "Buka"
+
+#: users/templates/users/bloku.html
+msgid "Loke automátiku"
+msgstr "Terbuka otomatis"
+
+#: users/templates/users/bloku.html
+msgid "Loke konta %(u)s? Konfirma uluk katak ne'e staf rasik."
+msgstr "Buka akun %(u)s? Pastikan dulu itu memang staf yang bersangkutan."
+
+#: main/views_hamoos.py
+msgid ""
+"Muda ba Lixeira: %(n)s. La mosu ona ba utilizador seluk; Superadmin bele "
+"restore iha Lixeira."
+msgstr ""
+"Dipindah ke Lixeira: %(n)s. Tidak tampil lagi bagi user lain; Superadmin "
+"bisa restore di Lixeira."
+
+#: users/templates/users/bloku.html
+msgid "Password sala"
+msgstr "Password salah"
+
+#: users/templates/users/bloku.html
+msgid "Password sala (seidauk bloku)"
+msgstr "Password salah (belum terblokir)"
+
+#: users/templates/users/bloku.html
+msgid "Reset"
+msgstr "Reset"
+
+#: main/templates/main/_lixeira_lina.html
+msgid "Restore %(n)s? Dadus sei mosu fali ba utilizador sira."
+msgstr "Restore %(n)s? Data akan tampil lagi bagi user."
+
+#: main/views_hamoos.py
+msgid "Restore ona: %(n)s. Dadus mosu fali ba utilizador sira."
+msgstr "Sudah di-restore: %(n)s. Data tampil lagi bagi user."
+
+#: users/templates/users/bloku.html
+msgid ""
+"Sistema bloku konta automátiku bainhira password sala %(limite)s dala. Bloku"
+" remata rasik hafoin minutu %(minutu)s. Bainhira staf konfirma katak ne'e "
+"nia duni (ex. haluha password), klik \"Loke\" atu nia bele koko fali kedas."
+msgstr ""
+"Sistem otomatis memblokir akun setelah %(limite)s kali password salah. "
+"Blokir berakhir sendiri setelah %(minutu)s menit. Kalau staf memastikan itu "
+"memang dia (misalnya lupa password), klik \"Buka\" agar bisa langsung "
+"mencoba lagi."
+
+#: main/templates/main/_hamoos.html
+msgid "Superadmin: hamoos → Lixeira (bele restore)."
+msgstr "Superadmin: hapus → Lixeira (bisa di-restore)."
+
+#: users/templates/users/bloku.html
+msgid "Tentativa ikus"
+msgstr "Percobaan terakhir"

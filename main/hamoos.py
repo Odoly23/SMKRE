@@ -1,8 +1,10 @@
-"""Hamoos dadus permanente — Superadmin DE'IT (config.rbac.ROLE_HAMOOS).
-Kada funsaun: hamoos rejistu + file iha disku (foto, PDF, dokumentu) no rejista iha log seguransa.
-Labele fila fali (la iha lixeira) — view husu konfirmasaun uluk."""
+"""Hamoos dadus — Superadmin DE'IT (config.rbac.ROLE_HAMOOS). Pasu rua:
+  1. ba_lixeira()   → soft delete: subar husi utilizador hotu (config.softdelete), bele restore()
+  2. permanente()   → hamoos rejistu + file iha disku (foto, PDF, dokumentu); labele fila fali
+Aksaun hotu rejista iha log seguransa."""
 import logging
 from django.db import transaction
+from django.utils import timezone
 from django.utils.translation import gettext as _
 
 logger = logging.getLogger('smkre.seguransa')
@@ -30,7 +32,7 @@ def _versaun_hotu(dok):
 		dok = dok.versaun_anterior
 	lista = [dok]
 	while True:
-		foun = DokumentuLegal.objects.filter(versaun_anterior=lista[-1]).first()
+		foun = DokumentuLegal.todos.filter(versaun_anterior=lista[-1]).first()
 		if not foun:
 			return lista
 		lista.append(foun)
@@ -51,10 +53,11 @@ def hamoos_kazu(kazu, user):
 	from legal.models import DokumentuLegal
 	kode = kazu.kode or kazu.kode_hp or str(kazu.pk)
 	files = [e.file for e in kazu.evidensia.all() if e.file]
-	kazu.survei_legal.update(kazu=None)
+	from legal.models import SurveiLegal
+	SurveiLegal.todos.filter(kazu=kazu).update(kazu=None)
 	kazu.nota_legal.all().delete()
 	vistu = set()
-	for d in DokumentuLegal.objects.filter(kazu=kazu):
+	for d in DokumentuLegal.todos.filter(kazu=kazu):
 		if d.pk in vistu:
 			continue
 		lista = _versaun_hotu(d)
@@ -105,23 +108,18 @@ def hamoos_utilizador(pesoal, user):
 	from kazu.models import Kazu, KazuHistoria
 	from kazu.models.importa import KazuImport
 	from legal.models import SurveiLegal
-	alvu = getattr(getattr(pesoal, 'pesoaluser', None), 'user', None)
-	if alvu and alvu.pk == user.pk:
-		raise ValidationError(_('Labele hamoos ita-nia konta rasik.'))
-	if alvu and alvu.groups.filter(name=SUPERADMIN).exists() and \
-			User.objects.filter(groups__name=SUPERADMIN, is_active=True).exclude(pk=alvu.pk).count() == 0:
-		raise ValidationError(_('Labele hamoos Superadmin ikus.'))
+	alvu = _valida_utilizador(pesoal, user)
 	naran = str(pesoal)
 	muda = {}
 	if alvu:
-		kazu = Kazu.objects.filter(created_by=alvu)
+		kazu = Kazu.todos.filter(created_by=alvu)
 		nota = _('Utilizador %(u)s hamoos ona: kazu muda ba %(s)s.') % {'u': naran, 's': user.username}
 		KazuHistoria.objects.bulk_create([KazuHistoria(kazu_id=pk, user=user, status_antes=st, status_foun=st, nota=nota)
 			for pk, st in kazu.values_list('pk', 'status')])
 		muda = {
 			_('kazu'): kazu.update(created_by=user),
-			_('follow-up'): Kazu.objects.filter(followup_ba=alvu).update(followup_ba=user),
-			_('survei legál'): SurveiLegal.objects.filter(created_by=alvu).update(created_by=user),
+			_('follow-up'): Kazu.todos.filter(followup_ba=alvu).update(followup_ba=user),
+			_('survei legál'): SurveiLegal.todos.filter(created_by=alvu).update(created_by=user),
 			_('import Excel'): KazuImport.objects.filter(created_by=alvu).update(created_by=user),
 		}
 	files = [f for f in (getattr(pesoal, 'image', None),) if f]
@@ -132,3 +130,79 @@ def hamoos_utilizador(pesoal, user):
 	lista = ', '.join(f'{n} {k}' for k, n in muda.items() if n)
 	_log(user, f'utilizador {naran}' + (f' (muda ba {user.username}: {lista})' if lista else ''))
 	return naran + (' — ' + _('muda ba ita: %(l)s') % {'l': lista} if lista else '')
+
+
+def _valida_utilizador(pesoal, user):
+	from django.contrib.auth.models import User
+	from django.core.exceptions import ValidationError
+	from config.rbac import SUPERADMIN
+	alvu = getattr(getattr(pesoal, 'pesoaluser', None), 'user', None)
+	if alvu and alvu.pk == user.pk:
+		raise ValidationError(_('Labele hamoos ita-nia konta rasik.'))
+	if alvu and alvu.groups.filter(name=SUPERADMIN).exists() and \
+			User.objects.filter(groups__name=SUPERADMIN, is_active=True).exclude(pk=alvu.pk).count() == 0:
+		raise ValidationError(_('Labele hamoos Superadmin ikus.'))
+	return alvu
+
+
+# ══════════════ Lixeira (soft delete) ══════════════
+# tipu → (modelu, label, funsaun hamoos permanente)
+def tipus():
+	from kazu.models import Kazu
+	from legal.models import SurveiLegal, DokumentuLegal
+	from publiku.models import Publikasaun
+	from users.models import Pesoal
+	return {
+		'kazu': (Kazu, _('Kazu'), hamoos_kazu),
+		'survei': (SurveiLegal, _('Survei legál'), hamoos_survei),
+		'dokumentu': (DokumentuLegal, _('Dokumentu legál'), hamoos_dokumentu),
+		'publikasaun': (Publikasaun, _('Publikasaun'), hamoos_publikasaun),
+		'utilizador': (Pesoal, _('Utilizador'), hamoos_utilizador),
+	}
+
+
+def _objetus(tipu, obj):
+	return _versaun_hotu(obj) if tipu == 'dokumentu' else [obj]     # dokumentu: versaun hotu hamutuk
+
+
+@transaction.atomic
+def ba_lixeira(tipu, obj, user):
+	"""Soft delete: subar husi utilizador hotu. Utilizador: konta la ativu (labele login)."""
+	alvu = _valida_utilizador(obj, user) if tipu == 'utilizador' else None
+	agora = timezone.now()
+	for o in _objetus(tipu, obj):
+		type(o).todos.filter(pk=o.pk).update(hamoos_iha=agora, hamoos_husi=user)
+	if alvu:
+		from users.sesaun import hamoos as hamoos_sesaun
+		type(alvu).objects.filter(pk=alvu.pk).update(is_active=False)
+		hamoos_sesaun(alvu)                                  # sai husi sistema kedas
+	_log(user, f'{tipu} {obj} → Lixeira')
+	return str(obj)
+
+
+@transaction.atomic
+def restore(tipu, obj, user):
+	for o in _objetus(tipu, obj):
+		type(o).todos.filter(pk=o.pk).update(hamoos_iha=None, hamoos_husi=None)
+	if tipu == 'utilizador':
+		alvu = getattr(getattr(obj, 'pesoaluser', None), 'user', None)
+		if alvu:
+			type(alvu).objects.filter(pk=alvu.pk).update(is_active=True)
+	logger.warning('RESTORE husi Lixeira husi %s: %s %s', getattr(user, 'username', '?'), tipu, obj)
+	return str(obj)
+
+
+def permanente(tipu, obj, user):
+	return tipus()[tipu][2](obj, user)
+
+
+# lista Lixeira: {tipu: (label, [obj…])} (dokumentu: versaun foun liu de'it)
+def lista_lixeira():
+	rez = {}
+	for tipu, (Modelu, label, _f) in tipus().items():
+		objs = list(Modelu.todos.filter(hamoos_iha__isnull=False).select_related('hamoos_husi').order_by('-hamoos_iha'))
+		if tipu == 'dokumentu':
+			antes = {o.versaun_anterior_id for o in objs if o.versaun_anterior_id}
+			objs = [o for o in objs if o.pk not in antes]
+		rez[tipu] = (label, objs)
+	return rez

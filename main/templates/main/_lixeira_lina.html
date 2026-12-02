@@ -1,0 +1,14 @@
+{% load i18n %}<tr>
+	<td>{{ forloop.counter }}</td>
+	<td class="text-left"><b>{{ o }}</b>{% if t == 'kazu' and o.titulu %}<br><small class="text-muted">{{ o.titulu|truncatechars:80 }}</small>{% elif t == 'utilizador' and o.email %}<br><small class="text-muted">{{ o.email }}</small>{% endif %}</td>
+	<td class="text-nowrap">{{ o.hamoos_iha|date:"d/m/Y H:i" }}</td>
+	<td>{{ o.hamoos_husi.username|default:"—" }}</td>
+	<td class="text-left text-nowrap">
+		<form method="post" action="{% url 'lixeira-restore' t pk %}" class="d-inline js-confirm" data-confirm="{% blocktrans with n=o %}Restore {{ n }}? Dadus sei mosu fali ba utilizador sira.{% endblocktrans %}">
+			{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-rbr mb-1"><i class="fa fa-undo"></i> {% trans "Restore" %}</button>
+		</form>
+		<form method="post" action="{% url 'lixeira-permanente' t pk %}" class="d-inline js-confirm" data-confirm="{% blocktrans with n=o %}HAMOOS PERMANENTE {{ n }}? Dadus no file sira sei lakon no labele fila fali.{% endblocktrans %}">
+			{% csrf_token %}<button type="submit" class="btn btn-sm btn-danger mb-1"><i class="fa fa-trash"></i> {% trans "Hamoos permanente" %}</button>
+		</form>
+	</td>
+</tr>

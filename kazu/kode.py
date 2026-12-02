@@ -45,7 +45,7 @@ def numeru_ikus():
 	"""Númeru kazu boot liu ne'ebé uza ona + ID kazu ne'ebé iha númeru ne'e: (n, kode ka None)."""
 	from kazu.models import Kazu, KazuKontador
 	n_maks, kode_maks = 0, None
-	for kode, ref in Kazu.objects.values_list('kode', 'referensia_rbr'):
+	for kode, ref in Kazu.todos.values_list('kode', 'referensia_rbr'):
 		m = RE_ID_RBR.match(kode or '')
 		n = max(numeru_kode(kode) or (int(m[2]) if m else 0), numeru_ref(ref) or 0)
 		if n > n_maks:
@@ -65,7 +65,7 @@ def sujere_id(id_kazu):
 	"""ID livre parese ho ID ne'ebé hakerek — kontinua númeru ikus (la tebak):
 	RBR/155__ → RBR/<númeru livre>__ ; RbR-01-Dili-… → RbR-<númeru livre>-Dili-… ; seluk → <ID>-2, -3…"""
 	from kazu.models import Kazu
-	iha = lambda v: Kazu.objects.filter(kode__iexact=v).exists()
+	iha = lambda v: Kazu.todos.filter(kode__iexact=v).exists()
 	n = numeru_livre()
 	m = RE_ID_RBR.match(id_kazu or '')
 	if m:

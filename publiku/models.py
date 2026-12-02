@@ -2,6 +2,7 @@ import uuid
 from django.contrib.auth.models import User
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from config.softdelete import SoftDeleteModel
 
 
 def publikasaun_path(instance, filename):
@@ -10,7 +11,7 @@ def publikasaun_path(instance, filename):
 
 # ══════════════ PUBLIKASAUN (Policy Brief / relatóriu públiku) ══════════════
 # Analista kria (rascunho) → Admin / Superadmin publika → mosu iha portal públiku
-class Publikasaun(models.Model):
+class Publikasaun(SoftDeleteModel):
 	RASCUNHO, PUBLIKADU = 'RASCUNHO', 'PUBLIKADU'
 	STATUS_CHOICES = [(RASCUNHO, _('Rascunho')), (PUBLIKADU, _('Publikadu'))]
 	POLICY, RELATORIU, INFOGRAFIKU = 'POLICY', 'RELATORIU', 'INFOGRAFIKU'

@@ -257,7 +257,7 @@ def KazuIdLivre(request):
 	v = ' '.join((request.GET.get('id') or '').split())[:120]
 	n_ikus, kode_ikus = numeru_ikus()
 	ikus = {'ikus_numeru': n_ikus, 'ikus_id': kode_ikus or '', 'tuir_mai': n_ikus + 1}   # ID to'o ne'ebé ona
-	if not v or not Kazu.objects.filter(kode__iexact=v).exists():
+	if not v or not Kazu.todos.filter(kode__iexact=v).exists():
 		return JsonResponse({'livre': True, **ikus})
 	sujere, n = sujere_id(v)
 	return JsonResponse({'livre': False, 'sujere': sujere, 'numeru': n, **ikus})

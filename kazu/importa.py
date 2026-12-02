@@ -347,8 +347,8 @@ def valida(lina):
 	buka_rai = _Buka(list(TipuRai.active.all()))
 	hoje = timezone.localdate()
 	haree = set()
-	ref_iha = set(Kazu.objects.exclude(referensia_rbr=None).values_list('referensia_rbr', flat=True))
-	id_iha = {k.upper() for k in Kazu.objects.exclude(kode=None).values_list('kode', flat=True)}   # ID Kazu iha sistema
+	ref_iha = set(Kazu.todos.exclude(referensia_rbr=None).values_list('referensia_rbr', flat=True))
+	id_iha = {k.upper() for k in Kazu.todos.exclude(kode=None).values_list('kode', flat=True)}   # ID Kazu iha sistema
 	rezultadu = []
 	for d in lina:
 		erru, avizu, out = [], list(d.get('_avizu', [])), {}
@@ -559,7 +559,7 @@ def konfirma(imp, user, pilih=None):
 			setattr(kazu, campo, Kazu.kampu(campo).to_python(v))
 		# ID Kazu: tuir Excel (formatu Airtable) — la muda; file la iha ID → ID automátiku SIBAR
 		kazu.kode = d.get('kode_excel') or generate_kode(kazu)
-		if Kazu.objects.filter(kode__iexact=kazu.kode).exists():      # kria tiha entre pratinjau no konfirma
+		if Kazu.todos.filter(kode__iexact=kazu.kode).exists():      # kria tiha entre pratinjau no konfirma
 			continue
 		kazu.save()
 		kazu.tipu_konflitu.set(d['tipu_konflitu'])

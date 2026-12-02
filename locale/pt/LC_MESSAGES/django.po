@@ -6635,3 +6635,149 @@ msgid ""
 msgstr ""
 "Estes dados acabaram de ser gravados por outra pessoa ao mesmo tempo. "
 "Verifique e tente novamente."
+
+#: users/templates/users/bloku.html
+msgid "Bloku agora"
+msgstr "Bloqueadas agora"
+
+#: main/templates/main/lixeira.html
+msgid "Dadus"
+msgstr "Dados"
+
+#: main/templates/main/lixeira.html
+msgid ""
+"Dadus iha Lixeira la mosu ba utilizador seluk (lista, relatóriu, portal, app"
+" offline). Superadmin de'it mak haree. Restore: dadus fila fali hanesan "
+"uluk. Hamoos permanente: dadus no file sira lakon no labele fila fali."
+msgstr ""
+"Os dados na Lixeira não aparecem para outros utilizadores (listas, "
+"relatórios, portal, app offline). Só o Superadmin os vê. Restaurar: os dados"
+" voltam como antes. Eliminar permanentemente: os dados e ficheiros perdem-se"
+" e não podem ser recuperados."
+
+#: main/hamoos.py
+msgid "Dokumentu legál"
+msgstr "Documento legal"
+
+#: users/templates/users/bloku.html
+msgid "Email la iha sistema"
+msgstr "Email não existe no sistema"
+
+#: publiku/templates/publiku/publikasaun_list.html
+msgid "Hamoos %(n)s? Dadus sei muda ba Lixeira (Superadmin bele restore)."
+msgstr ""
+"Eliminar %(n)s? Os dados vão para a Lixeira (o Superadmin pode restaurar)."
+
+#: main/templates/main/_hamoos.html
+msgid ""
+"Hamoos %(n)s? Dadus sei muda ba Lixeira: la mosu ona ba utilizador seluk. "
+"Superadmin bele restore ka hamoos permanente iha Lixeira."
+msgstr ""
+"Eliminar %(n)s? Os dados vão para a Lixeira: deixam de aparecer para outros "
+"utilizadores. O Superadmin pode restaurar ou eliminar permanentemente na "
+"Lixeira."
+
+#: main/templates/main/lixeira.html
+msgid "Hamoos husi"
+msgstr "Eliminado por"
+
+#: main/templates/main/lixeira.html
+msgid "Hamoos iha"
+msgstr "Eliminado em"
+
+#: main/templates/main/_lixeira_lina.html
+msgid "Hamoos permanente"
+msgstr "Eliminar permanentemente"
+
+#: main/views_hamoos.py
+msgid "Hamoos permanente: %(n)s"
+msgstr "Eliminado permanentemente: %(n)s"
+
+#: users/templates/users/detail.html
+msgid ""
+"Hamoos utilizador %(n)s? Konta sei la ativu (labele login) no muda ba "
+"Lixeira. Superadmin bele restore ka hamoos permanente iha Lixeira."
+msgstr ""
+"Eliminar o utilizador %(n)s? A conta fica inativa (não pode entrar) e vai "
+"para a Lixeira. O Superadmin pode restaurar ou eliminar permanentemente na "
+"Lixeira."
+
+#: users/views/bloku_v.py
+msgid "Konta %(u)s loke ona. Nia bele koko login fali agora."
+msgstr "Conta %(u)s desbloqueada. Pode tentar entrar novamente agora."
+
+#: users/views/bloku_v.py
+msgid "Konta Bloku"
+msgstr "Contas Bloqueadas"
+
+#: users/templates/users/bloku.html
+msgid "La iha konta bloku."
+msgstr "Não há contas bloqueadas."
+
+#: config/menu.py
+msgid "Lixeira"
+msgstr "Lixeira"
+
+#: main/templates/main/lixeira.html
+msgid "Lixeira mamuk."
+msgstr "A Lixeira está vazia."
+
+#: users/templates/users/bloku.html
+msgid "Loke"
+msgstr "Desbloquear"
+
+#: users/templates/users/bloku.html
+msgid "Loke automátiku"
+msgstr "Desbloqueio automático"
+
+#: users/templates/users/bloku.html
+msgid "Loke konta %(u)s? Konfirma uluk katak ne'e staf rasik."
+msgstr ""
+"Desbloquear a conta %(u)s? Confirme primeiro que é o próprio funcionário."
+
+#: main/views_hamoos.py
+msgid ""
+"Muda ba Lixeira: %(n)s. La mosu ona ba utilizador seluk; Superadmin bele "
+"restore iha Lixeira."
+msgstr ""
+"Movido para a Lixeira: %(n)s. Já não aparece para outros utilizadores; o "
+"Superadmin pode restaurar na Lixeira."
+
+#: users/templates/users/bloku.html
+msgid "Password sala"
+msgstr "Palavra-passe errada"
+
+#: users/templates/users/bloku.html
+msgid "Password sala (seidauk bloku)"
+msgstr "Palavra-passe errada (ainda não bloqueada)"
+
+#: users/templates/users/bloku.html
+msgid "Reset"
+msgstr "Repor"
+
+#: main/templates/main/_lixeira_lina.html
+msgid "Restore %(n)s? Dadus sei mosu fali ba utilizador sira."
+msgstr "Restaurar %(n)s? Os dados voltam a aparecer para os utilizadores."
+
+#: main/views_hamoos.py
+msgid "Restore ona: %(n)s. Dadus mosu fali ba utilizador sira."
+msgstr "Restaurado: %(n)s. Os dados voltam a aparecer para os utilizadores."
+
+#: users/templates/users/bloku.html
+msgid ""
+"Sistema bloku konta automátiku bainhira password sala %(limite)s dala. Bloku"
+" remata rasik hafoin minutu %(minutu)s. Bainhira staf konfirma katak ne'e "
+"nia duni (ex. haluha password), klik \"Loke\" atu nia bele koko fali kedas."
+msgstr ""
+"O sistema bloqueia a conta automaticamente após %(limite)s palavras-passe "
+"erradas. O bloqueio termina sozinho após %(minutu)s minutos. Quando o "
+"funcionário confirmar que foi ele (ex.: esqueceu a palavra-passe), clique em"
+" \"Desbloquear\" para poder tentar de imediato."
+
+#: main/templates/main/_hamoos.html
+msgid "Superadmin: hamoos → Lixeira (bele restore)."
+msgstr "Superadmin: eliminar → Lixeira (pode restaurar)."
+
+#: users/templates/users/bloku.html
+msgid "Tentativa ikus"
+msgstr "Última tentativa"

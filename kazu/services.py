@@ -142,11 +142,11 @@ def generate_kode(kazu):
 	from kazu.models import KazuKontador
 	kont = KazuKontador.objects.select_for_update().filter(naran='kazu').first()
 	if kont is None:
-		maks = K.numeru_maks(Kazu.objects.exclude(referensia_rbr=None).values_list('referensia_rbr', flat=True),
-			Kazu.objects.filter(kode__istartswith='RbR-').values_list('kode', flat=True))
+		maks = K.numeru_maks(Kazu.todos.exclude(referensia_rbr=None).values_list('referensia_rbr', flat=True),
+			Kazu.todos.filter(kode__istartswith='RbR-').values_list('kode', flat=True))
 		kont, _c = KazuKontador.objects.get_or_create(naran='kazu', defaults={'last': maks})
 		kont = KazuKontador.objects.select_for_update().get(pk=kont.pk)
-	uza = lambda n: Kazu.objects.filter(Q(kode__istartswith=K.prefiksu(n)) | Q(referensia_rbr__iexact=f'RBR/{n}')) \
+	uza = lambda n: Kazu.todos.filter(Q(kode__istartswith=K.prefiksu(n)) | Q(referensia_rbr__iexact=f'RBR/{n}')) \
 		.exclude(pk=kazu.pk).exists()
 	n = K.numeru_ref(kazu.referensia_rbr)
 	if n is None or uza(n):

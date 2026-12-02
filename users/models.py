@@ -6,6 +6,7 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from custom.models import Pozisaun, Munisipiu
+from config.softdelete import SoftDeleteModel
 
 SEXO_CHOICES = [('Mane', _('Mane')), ('Feto', _('Feto'))]
 
@@ -15,7 +16,7 @@ def pesoal_foto_path(instance, filename):
 	return f'pesoal/{instance.uuid}/foto.{ext}'
 
 
-class Pesoal(models.Model):
+class Pesoal(SoftDeleteModel):
 	uuid = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)   # uza iha URL (la'ós id)
 	name = models.CharField(max_length=100, null=True, blank=False, verbose_name=_("Naran"))
 	sexo = models.CharField(choices=SEXO_CHOICES, max_length=4, null=True, blank=False, verbose_name=_("Sexu"))

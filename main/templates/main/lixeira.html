@@ -1,0 +1,30 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+{% block content %}
+	{% include 'main/page_header.html' %}
+	<div class="page-head d-flex justify-content-between align-items-center flex-wrap">
+		<h2 class="mb-2"><i class="fa fa-trash"></i> {{ legend }} <small class="text-muted">({{ total }})</small></h2>
+	</div>
+	<div class="alert alert-info small"><i class="fa fa-info-circle"></i>
+		{% trans "Dadus iha Lixeira la mosu ba utilizador seluk (lista, relatóriu, portal, app offline). Superadmin de'it mak haree. Restore: dadus fila fali hanesan uluk. Hamoos permanente: dadus no file sira lakon no labele fila fali." %}
+	</div>
+	<div class="btn-group btn-group-sm flex-wrap mb-3">
+		<a href="?" class="btn {% if not f_tipu %}btn-rbr{% else %}btn-outline-rbr{% endif %}">{% trans "Hotu" %} ({{ total }})</a>
+		{% for t, label, n in tipu_list %}<a href="?tipu={{ t }}" class="btn {% if f_tipu == t %}btn-rbr{% else %}btn-outline-rbr{% endif %}">{{ label }} ({{ n }})</a>{% endfor %}
+	</div>
+	{% for t, label, objs in grupu %}{% if objs or f_tipu %}
+	<div class="card dash-card mb-3">
+		<div class="card-header">{{ label }} <span class="badge badge-secondary">{{ objs|length }}</span></div>
+		<div class="card-body"><div class="table-responsive">
+			<table class="table table-sm table-bordered tbl-dash mb-0">
+				<thead><tr><th>#</th><th>{% trans "Dadus" %}</th><th>{% trans "Hamoos iha" %}</th><th>{% trans "Hamoos husi" %}</th><th>{% trans "Aksaun" %}</th></tr></thead>
+				<tbody>
+				{% for o in objs %}{% if t == 'utilizador' %}{% with pk=o.uuid %}{% include 'main/_lixeira_lina.html' %}{% endwith %}{% else %}{% with pk=o.pk %}{% include 'main/_lixeira_lina.html' %}{% endwith %}{% endif %}
+				{% empty %}<tr><td colspan="5" class="text-muted">{% trans "Lixeira mamuk." %}</td></tr>{% endfor %}
+				</tbody>
+			</table>
+		</div></div>
+	</div>
+	{% endif %}{% empty %}{% endfor %}
+	{% if not total and not f_tipu %}<p class="text-muted"><i class="fa fa-check-circle text-rbr"></i> {% trans "Lixeira mamuk." %}</p>{% endif %}
+{% endblock %}

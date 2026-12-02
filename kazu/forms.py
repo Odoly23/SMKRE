@@ -263,7 +263,7 @@ class KazuForm(forms.ModelForm):
 		if self.fields['id_kazu'].disabled:
 			return self.instance.kode
 		v = ' '.join((self.cleaned_data.get('id_kazu') or '').split())
-		if v and Kazu.objects.filter(kode__iexact=v).exclude(pk=self.instance.pk).exists():
+		if v and Kazu.todos.filter(kode__iexact=v).exclude(pk=self.instance.pk).exists():
 			from kazu.kode import sujere_id, numeru_ikus
 			sujere, n = sujere_id(v)
 			raise forms.ValidationError(_('ID Kazu "%(k)s" iha sistema ona. ID iha sistema to\'o ona númeru %(i)s — kontinua ho ID ne\'e: "%(s)s" (Numeru kazu %(n)s).') % {
@@ -272,7 +272,7 @@ class KazuForm(forms.ModelForm):
 
 	def clean_numeru_rbr(self):
 		n = self.cleaned_data.get('numeru_rbr')
-		if n and Kazu.objects.filter(referensia_rbr__iexact=f'RBR/{n}').exclude(pk=self.instance.pk).exists():
+		if n and Kazu.todos.filter(referensia_rbr__iexact=f'RBR/{n}').exclude(pk=self.instance.pk).exists():
 			from kazu.kode import numeru_livre
 			raise forms.ValidationError(_("Numeru kazu RBR/%(n)s iha sistema ona. Kontinua ho númeru %(l)s.") % {'n': n, 'l': numeru_livre()})
 		return n
@@ -356,7 +356,7 @@ class KazuForm(forms.ModelForm):
 		if not n and id_kazu and not obj.referensia_rbr:  # "RBR/166_…" → Numeru kazu 166 (se seidauk uza)
 			import re
 			m = re.match(r'^\s*RBR\s*/\s*(\d+)', id_kazu, re.I)
-			if m and not Kazu.objects.filter(referensia_rbr__iexact=f'RBR/{m[1]}').exclude(pk=obj.pk).exists():
+			if m and not Kazu.todos.filter(referensia_rbr__iexact=f'RBR/{m[1]}').exclude(pk=obj.pk).exists():
 				obj.referensia_rbr = f'RBR/{m[1]}'
 		if n:
 			obj.referensia_rbr = f'RBR/{n}'

@@ -1,6 +1,6 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
-from users.views import user_v, account_v, permission_v
+from users.views import user_v, account_v, permission_v, bloku_v
 
 urlpatterns = [
 	# Utilizador (Admin / Superadmin)
@@ -20,6 +20,8 @@ urlpatterns = [
 	path('offline/<int:pk>/pin/', permission_v.OfflinePin, name="offline-pin"),
 
 	# Konta rasik
+	path('bloku/', bloku_v.KontaBloku, name="user-bloku"),
+	path('bloku/loke/', bloku_v.KontaLoke, name="user-bloku-loke"),
 	path('konta/', account_v.AccountUpdate, name="user-account"),
 	path('troka-password/', account_v.UserPasswordChangeView.as_view(), name="user-change-password"),
 	path('troka-password/remata/', account_v.UserPasswordChangeDoneView.as_view(), name="user-change-password-done"),

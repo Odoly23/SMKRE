@@ -17,9 +17,10 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from custom.models import Munisipiu, PostuAdministrativu, Suku, Aldeia, TipuKonflitu, TipuRai, EstraguPatrimoniu, NesesidadeUrjente
 from .opsaun import STATUS_CHOICES, STATUS_KAZU_CHOICES, STATUS_EDITABLE, DRAFT, ONGOING, PENDING, CANCELED, ABERTU, APPROVED, COMPLETED
+from config.softdelete import SoftDeleteModel
 
 
-class Kazu(models.Model):
+class Kazu(SoftDeleteModel):
 	# UUID: bele kria iha HP (offline) la iha risku ID bentrok
 	id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 	kode = models.CharField(max_length=120, unique=True, null=True, blank=True, verbose_name=_("ID Kazu"))   # import Excel: ID husi file (la muda)

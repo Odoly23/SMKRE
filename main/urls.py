@@ -15,6 +15,9 @@ urlpatterns = [
 	path('offline/', views.offline_page, name='offline-page'),
 	path('media/<path:path>', views.protected_media, name='protected-media'),
 	path('hamoos/<str:tipu>/<uuid:pk>/', views_hamoos.hamoos, name='hamoos'),     # Superadmin de'it
+	path('lixeira/', views_hamoos.lixeira, name='lixeira'),
+	path('lixeira/<str:tipu>/<uuid:pk>/restore/', views_hamoos.lixeiraRestore, name='lixeira-restore'),
+	path('lixeira/<str:tipu>/<uuid:pk>/permanente/', views_hamoos.lixeiraPermanente, name='lixeira-permanente'),
 	# Backup / restore database (Sekretariadu / Superadmin)
 	path('backup/', views_backup.backupLista, name='backup-lista'),
 	path('backup/kria/', views_backup.backupKria, name='backup-kria'),

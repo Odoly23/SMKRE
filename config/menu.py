@@ -39,7 +39,9 @@ MENU = [
 		('user', 'pesoal-list', 'fa-users', _('Utilizador'), rbac.ROLE_USER_MANAGE),
 		('offline', 'offline-list', 'fa-mobile', _('Autorizasaun Offline'), rbac.ROLE_OFFLINE_FO),
 		('live-ekran', 'report-live-ekran', 'fa-link', _('Ekran Live'), rbac.ROLE_USER_MANAGE),
+		('konta-bloku', 'user-bloku', 'fa-lock', _('Konta Bloku'), rbac.ROLE_LOKE_LOGIN),
 		('backup', 'backup-lista', 'fa-database', _('Backup Database'), rbac.ROLE_BACKUP),
+		('lixeira', 'lixeira', 'fa-trash', _('Lixeira'), rbac.ROLE_HAMOOS),
 	]),
 ]
 

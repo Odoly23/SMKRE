@@ -1,0 +1,57 @@
+{% extends "main/layout.html" %}
+{% load i18n %}
+{% block content %}
+	{% include 'main/page_header.html' %}
+	<div class="page-head"><h2 class="mb-2"><i class="fa fa-lock"></i> {{ legend }}</h2></div>
+	<div class="alert alert-info small"><i class="fa fa-info-circle"></i>
+		{% blocktrans %}Sistema bloku konta automátiku bainhira password sala {{ limite }} dala. Bloku remata rasik hafoin minutu {{ minutu }}. Bainhira staf konfirma katak ne'e nia duni (ex. haluha password), klik "Loke" atu nia bele koko fali kedas.{% endblocktrans %}
+	</div>
+
+	<div class="card dash-card mb-3">
+		<div class="card-header text-danger"><i class="fa fa-ban"></i> {% trans "Bloku agora" %} <span class="badge badge-danger">{{ bloku|length }}</span></div>
+		<div class="card-body"><div class="table-responsive">
+			<table class="table table-sm table-bordered tbl-dash mb-0">
+				<thead><tr><th>{% trans "Utilizador" %}</th><th>{% trans "Password sala" %}</th><th>{% trans "Tentativa ikus" %}</th><th>{% trans "Loke automátiku" %}</th><th>IP</th><th>{% trans "Aksaun" %}</th></tr></thead>
+				<tbody>
+				{% for r in bloku %}
+				<tr>
+					<td class="text-left"><b>{{ r.username }}</b>{% if r.naran %}<br><small>{{ r.naran }}</small>{% elif not r.iha_konta %}<br><small class="text-muted">{% trans "Email la iha sistema" %}</small>{% endif %}</td>
+					<td><span class="badge badge-danger">{{ r.falla }}</span></td>
+					<td class="text-nowrap">{{ r.ikus|date:"d/m/Y H:i" }}</td>
+					<td class="text-nowrap">{{ r.loke_iha|date:"H:i" }}</td>
+					<td><small>{{ r.ips }}</small></td>
+					<td>
+						<form method="post" action="{% url 'user-bloku-loke' %}" class="js-confirm" data-confirm="{% blocktrans with u=r.username %}Loke konta {{ u }}? Konfirma uluk katak ne'e staf rasik.{% endblocktrans %}">
+							{% csrf_token %}<input type="hidden" name="username" value="{{ r.username }}">
+							<button type="submit" class="btn btn-sm btn-rbr"><i class="fa fa-unlock"></i> {% trans "Loke" %}</button>
+						</form>
+					</td>
+				</tr>
+				{% empty %}<tr><td colspan="6" class="text-muted"><i class="fa fa-check-circle text-rbr"></i> {% trans "La iha konta bloku." %}</td></tr>{% endfor %}
+				</tbody>
+			</table>
+		</div></div>
+	</div>
+
+	{% if sala %}
+	<div class="card dash-card mb-3">
+		<div class="card-header">{% trans "Password sala (seidauk bloku)" %}</div>
+		<div class="card-body"><div class="table-responsive">
+			<table class="table table-sm table-bordered tbl-dash mb-0">
+				<thead><tr><th>{% trans "Utilizador" %}</th><th>{% trans "Password sala" %}</th><th>{% trans "Tentativa ikus" %}</th><th>IP</th><th>{% trans "Aksaun" %}</th></tr></thead>
+				<tbody>
+				{% for r in sala %}
+				<tr>
+					<td class="text-left">{{ r.username }}{% if r.naran %}<br><small>{{ r.naran }}</small>{% endif %}</td>
+					<td>{{ r.falla }} / {{ limite }}</td>
+					<td class="text-nowrap">{{ r.ikus|date:"d/m/Y H:i" }}</td>
+					<td><small>{{ r.ips }}</small></td>
+					<td><form method="post" action="{% url 'user-bloku-loke' %}">{% csrf_token %}<input type="hidden" name="username" value="{{ r.username }}"><button type="submit" class="btn btn-sm btn-outline-rbr"><i class="fa fa-eraser"></i> {% trans "Reset" %}</button></form></td>
+				</tr>
+				{% endfor %}
+				</tbody>
+			</table>
+		</div></div>
+	</div>
+	{% endif %}
+{% endblock %}

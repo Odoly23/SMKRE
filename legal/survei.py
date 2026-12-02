@@ -115,10 +115,10 @@ def sync_survei(user, data):
 		raise ValidationError(_('Data kria la validu.'))
 	if timezone.is_naive(kria_iha):
 		kria_iha = timezone.make_aware(kria_iha)
-	s = SurveiLegal.objects.select_for_update().filter(pk=pk).first()
+	s = SurveiLegal.todos.select_for_update().filter(pk=pk).first()
 	if s and s.created_by_id != user.id:
 		raise PermissionDenied
-	if s and not s.editable:
+	if s and (s.iha_lixeira or not s.editable):
 		return s, False                                 # haruka ona (koko fali)
 	if not s:
 		if c_user_group(user) not in ROLE_SURVEI_INPUT:

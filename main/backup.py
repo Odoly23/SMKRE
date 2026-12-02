@@ -83,7 +83,8 @@ def kria(tipu='manual', user=None, formatu='json'):
 	if formatu == 'sql':
 		_sql_dump(f)
 	else:
-		call_command('dumpdata', natural_foreign=True, natural_primary=True, exclude=EXCLUI, indent=None,
+		call_command('dumpdata', natural_foreign=True, natural_primary=True, exclude=EXCLUI, indent=None, use_base_manager=True,   # inklui Lixeira
+			
 			output=str(f), verbosity=0)
 	logger.warning('BACKUP %s %s: %s (%s KB) husi %s', tipu, formatu, f.name, f.stat().st_size // 1024, getattr(user, 'username', 'sistema'))
 	roda()
