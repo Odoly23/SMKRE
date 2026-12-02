@@ -6572,3 +6572,22 @@ msgid ""
 msgstr ""
 "Portal: todos os casos marcados aparecem no portal público (agregado, sem "
 "nomes). Desmarque os casos que a comunidade pediu \"Não publicar\"."
+
+#: publiku/templates/publiku/portal.html
+msgid "Bandeira Uniaun Europeia"
+msgstr "Bandeira da União Europeia"
+
+#: publiku/templates/publiku/portal.html
+msgid "Rekoñesimentu ba doador"
+msgstr "Agradecimento ao doador"
+
+#: publiku/templates/publiku/portal.html
+msgid ""
+"Sistema baze dadus SIBAR dezenvolve ho apoiu finanseiru husi Uniaun "
+"Europeia, liuhusi projetu “Strengthening Civil Society to Promote Good "
+"Governance in Timor-Leste”, implementa husi konsórsiu Oxfam, MDI no KSI."
+msgstr ""
+"O sistema de base de dados SIBAR foi desenvolvido com o apoio financeiro da "
+"União Europeia, através do projeto “Strengthening Civil Society to Promote "
+"Good Governance in Timor-Leste”, implementado pelo consórcio Oxfam, MDI e "
+"KSI."

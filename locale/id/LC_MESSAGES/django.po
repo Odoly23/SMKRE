@@ -6527,3 +6527,21 @@ msgstr ""
 "Portal: semua kasus yang dicentang tampil di portal publik (agregat, tanpa "
 "nama). Hapus centang untuk kasus yang diminta komunitas \"Jangan "
 "publikasi\"."
+
+#: publiku/templates/publiku/portal.html
+msgid "Bandeira Uniaun Europeia"
+msgstr "Bendera Uni Eropa"
+
+#: publiku/templates/publiku/portal.html
+msgid "Rekoñesimentu ba doador"
+msgstr "Pengakuan donor"
+
+#: publiku/templates/publiku/portal.html
+msgid ""
+"Sistema baze dadus SIBAR dezenvolve ho apoiu finanseiru husi Uniaun "
+"Europeia, liuhusi projetu “Strengthening Civil Society to Promote Good "
+"Governance in Timor-Leste”, implementa husi konsórsiu Oxfam, MDI no KSI."
+msgstr ""
+"Sistem basis data SIBAR dikembangkan dengan dukungan dana dari Uni Eropa, "
+"melalui proyek “Strengthening Civil Society to Promote Good Governance in "
+"Timor-Leste”, yang dilaksanakan oleh konsorsium Oxfam, MDI dan KSI."

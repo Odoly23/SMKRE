@@ -6641,3 +6641,21 @@ msgid ""
 msgstr ""
 "Portal: kazu hotu ne'ebé marka mosu iha portal públiku (agregadu, la iha "
 "naran). Hasai marka ba kazu ne'ebé komunidade husu \"La publika\"."
+
+#: publiku/templates/publiku/portal.html
+msgid "Bandeira Uniaun Europeia"
+msgstr "Bandeira Uniaun Europeia"
+
+#: publiku/templates/publiku/portal.html
+msgid "Rekoñesimentu ba doador"
+msgstr "Rekoñesimentu ba doador"
+
+#: publiku/templates/publiku/portal.html
+msgid ""
+"Sistema baze dadus SIBAR dezenvolve ho apoiu finanseiru husi Uniaun "
+"Europeia, liuhusi projetu “Strengthening Civil Society to Promote Good "
+"Governance in Timor-Leste”, implementa husi konsórsiu Oxfam, MDI no KSI."
+msgstr ""
+"Sistema baze dadus SIBAR dezenvolve ho apoiu finanseiru husi Uniaun "
+"Europeia, liuhusi projetu “Strengthening Civil Society to Promote Good "
+"Governance in Timor-Leste”, implementa husi konsórsiu Oxfam, MDI no KSI."
